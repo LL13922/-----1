@@ -1,0 +1,3012 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>JIALING LIU · 品牌设计作品集</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet" />
+    <style>
+        /* ===== 全局重置 & 暗色主题 ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'MiSans', 'PingFang SC', 'Helvetica Neue', sans-serif;
+            background-color: #0b0d14;
+            color: #e8ecf2;
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+            user-select: none;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 32px;
+        }
+
+        /* ===== HERO 头部 ===== */
+        .hero-section {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            min-height: 720px;
+            background: radial-gradient(circle at center, #0b0e1a, #03050b);
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .hero-section::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 160px;
+            z-index: 6;
+            background: linear-gradient(to bottom, transparent 0%, #0b0d14 100%);
+            pointer-events: none;
+        }
+
+        .hero-particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: auto;
+        }
+        .hero-particles canvas {
+            display: block;
+            width: 100% !important;
+            height: 100% !important;
+            background: transparent;
+        }
+
+        .frosted-glass {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 5;
+            backdrop-filter: blur(4px) saturate(1.05);
+            -webkit-backdrop-filter: blur(4px) saturate(1.05);
+            background: rgba(8, 12, 26, 0.18);
+            pointer-events: none;
+        }
+        .frosted-glass::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.015) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            max-width: 1280px;
+            padding: 0 48px;
+            pointer-events: none;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .hero-title-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: baseline;
+            gap: 0.15em 0.6em;
+            margin-bottom: 0.3rem;
+            font-family: 'Ink Free', 'Comic Sans MS', cursive, 'PingFang SC';
+        }
+
+        .hero-title-bold {
+            font-size: clamp(3.6rem, 12vw, 7.2rem);
+            font-weight: 700;
+            letter-spacing: 0.02em;
+            line-height: 1;
+            color: #ffffff;
+            text-shadow: 0 4px 48px rgba(0, 0, 0, 0.7);
+            font-family: 'Ink Free', 'Comic Sans MS', cursive, 'PingFang SC';
+        }
+
+        .hero-title-light {
+            font-size: clamp(2rem, 6vw, 3.8rem);
+            font-weight: 400;
+            letter-spacing: 0.06em;
+            line-height: 1;
+            color: #ffffff;
+            text-shadow: 0 4px 40px rgba(0, 0, 0, 0.5);
+            opacity: 0.85;
+            font-family: 'Ink Free', 'Comic Sans MS', cursive, 'PingFang SC';
+        }
+
+        .hero-sub {
+            font-size: clamp(1rem, 2.2vw, 1.6rem);
+            font-weight: 400;
+            letter-spacing: 0.3em;
+            color: rgba(255, 255, 255, 0.7);
+            text-shadow: 0 2px 24px rgba(0, 0, 0, 0.5);
+            margin-bottom: 1.6rem;
+            margin-top: 0.1rem;
+            font-family: 'Ink Free', 'Comic Sans MS', cursive, 'PingFang SC';
+        }
+
+        .hero-desc {
+            font-size: clamp(0.8rem, 1.2vw, 1rem);
+            font-weight: 400;
+            letter-spacing: 0.12em;
+            color: rgba(255, 255, 255, 0.45);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.8rem 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            padding-top: 1.4rem;
+            text-shadow: 0 2px 16px rgba(0, 0, 0, 0.4);
+            font-family: 'Ink Free', 'Comic Sans MS', cursive, 'PingFang SC';
+        }
+        .hero-desc span {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .hero-desc .dot {
+            display: inline-block;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.25);
+            margin: 0 4px;
+        }
+
+        .scroll-hint {
+            position: absolute;
+            bottom: 40px;
+            right: 48px;
+            left: auto;
+            transform: none;
+            z-index: 10;
+            color: rgba(255, 255, 255, 0.2);
+            font-size: 0.7rem;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            writing-mode: vertical-rl;
+            pointer-events: none;
+            animation: floatDown 2.8s infinite ease-in-out;
+            text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
+            font-family: 'Inter', 'MiSans', sans-serif;
+        }
+
+        @keyframes floatDown {
+            0% { transform: translateY(0); opacity: 0.15; }
+            50% { transform: translateY(8px); opacity: 0.5; }
+            100% { transform: translateY(0); opacity: 0.15; }
+        }
+
+        @media (max-width: 768px) {
+            .hero-content { padding: 0 28px; }
+            .scroll-hint { right: 24px; bottom: 32px; }
+            .hero-title-bold { font-size: clamp(2.8rem, 14vw, 4rem); }
+            .hero-title-light { font-size: clamp(1.6rem, 7vw, 2.6rem); }
+            .hero-sub { font-size: clamp(0.8rem, 3vw, 1.2rem); letter-spacing: 0.15em; }
+            .hero-desc { font-size: 0.7rem; gap: 0.4rem 1.2rem; flex-direction: column; align-items: center; }
+            .frosted-glass { backdrop-filter: blur(3px) saturate(1.02); -webkit-backdrop-filter: blur(3px) saturate(1.02); }
+            .hero-section::after { height: 100px; }
+        }
+        @media (max-width: 480px) {
+            .hero-content { padding: 0 20px; }
+            .scroll-hint { display: none; }
+            .frosted-glass { backdrop-filter: blur(2px) saturate(1); -webkit-backdrop-filter: blur(2px) saturate(1); }
+            .hero-section::after { height: 70px; }
+            .hero-title-row { gap: 0.05em 0.3em; }
+        }
+
+        /* ===== 通用 ===== */
+        section { padding: 80px 0; }
+        .section-title {
+            font-size: 2.4rem;
+            font-weight: 500;
+            letter-spacing: -0.01em;
+            margin-bottom: 56px;
+            position: relative;
+            display: inline-block;
+            color: #e8ecf2;
+            font-family: 'Inter', 'MiSans', sans-serif;
+        }
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 56px;
+            height: 3px;
+            background: #6c7a9a;
+            border-radius: 4px;
+        }
+
+        /* ============================================================
+                  作品展示
+                  ============================================================ */
+        .works-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 64px;
+        }
+
+        /* ---- 普通卡片 (带方框) ---- */
+        .work-card {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            background: #131720;
+            border-radius: 28px;
+            overflow: hidden;
+            border: 1px solid #1e2230;
+            transition: transform 0.3s ease, box-shadow 0.4s ease, border-color 0.3s ease;
+            min-height: 360px;
+        }
+        .work-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+            border-color: #3a4158;
+        }
+
+        .work-visual {
+            position: relative;
+            background: #0d101a;
+            overflow: hidden;
+            min-height: 320px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px;
+        }
+
+        .work-visual .single-placeholder {
+            width: 100%;
+            height: 100%;
+            min-height: 280px;
+            background: #1a1f2b;
+            background-image: repeating-linear-gradient(45deg, #1e2230 0px, #1e2230 1px, #181d28 1px, #181d28 8px);
+            background-size: 20px 20px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #5a6378;
+            font-size: 0.85rem;
+            border: 1px solid #252b3a;
+        }
+        .work-visual .single-placeholder .tag {
+            background: rgba(20, 24, 36, 0.85);
+            backdrop-filter: blur(4px);
+            padding: 8px 24px;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            color: #b0b8cc;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .work-info {
+            padding: 32px 36px 32px 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            font-family: 'Inter', 'MiSans', sans-serif;
+        }
+
+        .work-info .number {
+            font-size: 0.9rem;
+            font-weight: 500;
+            letter-spacing: 0.12em;
+            color: #a8b0c4;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+            font-family: 'Inter', monospace;
+        }
+        .work-info .number .num {
+            font-size: 1.8rem;
+            font-weight: 400;
+            color: #b8c0d4;
+            margin-right: 6px;
+            letter-spacing: 0;
+        }
+        .work-info h3 { font-size: 1.6rem; font-weight: 500; color: #e8ecf2; margin-bottom: 2px; line-height: 1.2; }
+        .work-info .category {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #6a7388;
+            margin-bottom: 12px;
+            border-bottom: 1px solid #1e2230;
+            padding-bottom: 12px;
+        }
+        .work-info p {
+            font-size: 0.95rem;
+            color: #b0b8cc;
+            line-height: 1.7;
+            max-width: 560px;
+            margin-bottom: 16px;
+        }
+        .work-info .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 12px;
+        }
+        .work-info .tags span {
+            background: #1a1f2b;
+            padding: 4px 18px;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            color: #a8b0c4;
+            border: 1px solid #252b3a;
+            letter-spacing: 0.02em;
+        }
+
+        /* ============================================================
+          视觉传达设计 — 无框上下排版
+          ============================================================ */
+        .work-card.no-box {
+            background: transparent;
+            border: none;
+            border-radius: 0;
+            box-shadow: none;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            transform: none !important;
+            min-height: auto;
+        }
+        .work-card.no-box:hover { transform: none !important; box-shadow: none; }
+        .work-card.no-box .work-info {
+            padding: 0;
+            text-align: left;
+            max-width: 720px;
+            font-family: 'Inter', 'MiSans', sans-serif;
+        }
+        .work-card.no-box .work-info .number { color: #a8b0c4; }
+        .work-card.no-box .work-info .number .num { color: #b8c0d4; }
+        .work-card.no-box .work-info h3 { font-size: 2rem; }
+        .work-card.no-box .work-info .category {
+            border-bottom: none;
+            padding-bottom: 0;
+            margin-bottom: 8px;
+            color: #7a8398;
+        }
+        .work-card.no-box .work-info p {
+            max-width: 100%;
+            font-size: 1rem;
+            color: #b0b8cc;
+            margin-bottom: 12px;
+        }
+        .work-card.no-box .work-info .tags span {
+            background: rgba(26, 31, 43, 0.6);
+            border-color: rgba(37, 43, 58, 0.5);
+        }
+        .work-card.no-box .work-visual {
+            padding: 0;
+            background: transparent;
+            min-height: auto;
+            width: 100%;
+        }
+
+        /* ============================================================
+          3D Max 建模 & 项目经历 — 左右结构 (共用样式)
+          ============================================================ */
+        .showcase-layout {
+            display: flex;
+            align-items: stretch;
+            gap: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .showcase-layout .left-col {
+            flex: 1 1 40%;
+            min-width: 280px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 1.8rem;
+        }
+
+        .showcase-layout .left-col .number {
+            font-size: 0.9rem;
+            font-weight: 500;
+            letter-spacing: 0.12em;
+            color: #a8b0c4;
+            text-transform: uppercase;
+            font-family: 'Inter', monospace;
+        }
+        .showcase-layout .left-col .number .num {
+            font-size: 1.8rem;
+            font-weight: 400;
+            color: #b8c0d4;
+            margin-right: 6px;
+            letter-spacing: 0;
+        }
+
+        .showcase-layout .left-col h2 {
+            font-size: 2.4rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            color: #e8ecf2;
+            line-height: 1.2;
+        }
+        .showcase-layout .left-col h2 .highlight {
+            background: linear-gradient(135deg, #818cf8, #c084fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .showcase-layout .left-col p {
+            font-size: 1.05rem;
+            color: #9aa3b8;
+            line-height: 1.7;
+            max-width: 500px;
+        }
+
+        .showcase-layout .left-col .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 12px;
+        }
+        .showcase-layout .left-col .tags span {
+            background: #1a1f2b;
+            padding: 4px 18px;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            color: #a8b0c4;
+            border: 1px solid #252b3a;
+            letter-spacing: 0.02em;
+        }
+
+        .showcase-layout .right-col {
+            flex: 1 1 50%;
+            min-width: 300px;
+            display: flex;
+            flex-direction: column;
+            gap: 1.8rem;
+            padding: 0.2rem 0;
+        }
+
+        .showcase-card {
+            width: 80%;
+            aspect-ratio: 16 / 9;
+            border-radius: 1.8rem;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.2s;
+            cursor: pointer;
+            background: #141724;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+            position: relative;
+        }
+        .showcase-card:hover {
+            transform: translateY(-6px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+            border-color: rgba(255, 255, 255, 0.15);
+        }
+        .showcase-card .showcase-image {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-size: cover;
+            background-position: center;
+            background-color: #141724;
+            position: relative;
+            overflow: hidden;
+        }
+        .showcase-card .showcase-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* 交错偏移 */
+        .showcase-card:nth-child(1) { margin-right: auto; margin-left: 0; }
+        .showcase-card:nth-child(2) { margin-left: auto; margin-right: auto; }
+        .showcase-card:nth-child(3) { margin-left: auto; margin-right: 0; }
+
+        /* ============================================================
+          IP设计 — 图片完整展示
+          ============================================================ */
+        .ip-showcase {
+            background: rgba(20, 24, 48, 0.25);
+            border-radius: 2rem;
+            padding: 2rem 2.2rem 2.2rem 2.2rem;
+            border: 1px solid rgba(120, 80, 255, 0.06);
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+        .ip-showcase:hover {
+            border-color: rgba(120, 80, 255, 0.12);
+            background: rgba(24, 28, 56, 0.35);
+        }
+
+        .ip-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.8rem;
+            padding-bottom: 0.6rem;
+            border-bottom: 1px solid rgba(120, 80, 255, 0.06);
+            flex-wrap: wrap;
+            gap: 0.5rem 1rem;
+        }
+        .ip-header .number {
+            font-size: 0.9rem;
+            font-weight: 500;
+            letter-spacing: 0.12em;
+            color: #a8b0c4;
+            text-transform: uppercase;
+            font-family: 'Inter', monospace;
+        }
+        .ip-header .number .num {
+            font-size: 1.8rem;
+            font-weight: 400;
+            color: #b8c0d4;
+            margin-right: 6px;
+            letter-spacing: 0;
+        }
+        .ip-header .tagline {
+            font-size: 0.65rem;
+            font-weight: 400;
+            letter-spacing: 0.15em;
+            color: rgba(160, 140, 255, 0.35);
+            background: rgba(120, 80, 255, 0.04);
+            padding: 0.25rem 1.2rem;
+            border-radius: 100px;
+            border: 1px solid rgba(120, 80, 255, 0.04);
+            text-transform: uppercase;
+        }
+
+        .ip-main {
+            display: flex;
+            gap: 2.5rem;
+            align-items: center;
+            margin-bottom: 2.5rem;
+        }
+        .ip-main .ip-avatar {
+            flex: 0 0 200px;
+            width: 200px;
+            aspect-ratio: 3 / 4;
+            border-radius: 1.2rem;
+            overflow: hidden;
+            border: 2px solid rgba(120, 80, 255, 0.12);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            transition: transform 0.3s ease;
+            background: #0d101a;
+        }
+        .ip-main .ip-avatar:hover {
+            transform: scale(1.02);
+            border-color: rgba(120, 80, 255, 0.25);
+        }
+        .ip-main .ip-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .ip-main .ip-info {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        .ip-main .ip-info .ip-name {
+            font-size: clamp(1.4rem, 2.8vw, 2.2rem);
+            font-weight: 600;
+            color: #e8ecf2;
+            letter-spacing: 0.02em;
+        }
+        .ip-main .ip-info .ip-name .highlight { color: #b8a0ff; }
+        .ip-main .ip-info .ip-role {
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: rgba(160, 140, 255, 0.5);
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            background: rgba(120, 80, 255, 0.04);
+            display: inline-block;
+            padding: 0.1rem 0.8rem;
+            border-radius: 100px;
+            border: 1px solid rgba(120, 80, 255, 0.04);
+            width: fit-content;
+        }
+        .ip-main .ip-info .ip-desc {
+            font-size: 0.95rem;
+            color: #b0b8cc;
+            line-height: 1.7;
+            max-width: 90%;
+            margin-top: 0.2rem;
+        }
+        .ip-main .ip-info .ip-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 0.3rem;
+        }
+        .ip-main .ip-info .ip-tags span {
+            font-size: 0.6rem;
+            font-weight: 500;
+            letter-spacing: 0.04em;
+            color: #a8b0c4;
+            background: #1a1f2b;
+            padding: 0.2rem 0.8rem;
+            border-radius: 100px;
+            border: 1px solid #252b3a;
+        }
+
+        /* IP画廊 - 已删除文字标签 */
+        .ip-gallery .gallery-label {
+            font-size: 0.65rem;
+            font-weight: 500;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: rgba(160, 140, 255, 0.3);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+        .ip-gallery .gallery-label .line {
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, rgba(120, 80, 255, 0.08), transparent);
+        }
+
+        .ip-gallery .gallery-grid {
+            display: flex;
+            gap: 1.2rem;
+            align-items: stretch;
+        }
+        .ip-gallery .gallery-left {
+            flex: 0 0 45%;
+            border-radius: 1.2rem;
+            overflow: hidden;
+            border: 1px solid rgba(120, 80, 255, 0.06);
+            background: #0d101a;
+            transition: all 0.3s ease;
+            aspect-ratio: 3 / 4;
+            min-height: 380px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .ip-gallery .gallery-left:hover {
+            border-color: rgba(120, 80, 255, 0.15);
+            transform: scale(1.01);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        }
+        .ip-gallery .gallery-left img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+            background: #0d101a;
+        }
+        .ip-gallery .gallery-left .img-label,
+        .ip-gallery .gallery-right-top .item .img-label,
+        .ip-gallery .gallery-right-bottom .img-label {
+            display: none !important;
+        }
+
+        .ip-gallery .gallery-right {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            min-height: 380px;
+            max-width: 55%;
+        }
+        .ip-gallery .gallery-right-top {
+            display: flex;
+            gap: 1rem;
+            flex: 1;
+        }
+        .ip-gallery .gallery-right-top .item {
+            flex: 1;
+            border-radius: 1rem;
+            overflow: hidden;
+            border: 1px solid rgba(120, 80, 255, 0.06);
+            background: #0d101a;
+            transition: all 0.3s ease;
+            aspect-ratio: 3 / 4;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 6px;
+        }
+        .ip-gallery .gallery-right-top .item:hover {
+            border-color: rgba(120, 80, 255, 0.12);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+        .ip-gallery .gallery-right-top .item img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+            background: #0d101a;
+        }
+
+        .ip-gallery .gallery-right-bottom {
+            border-radius: 1rem;
+            overflow: hidden;
+            border: 1px solid rgba(120, 80, 255, 0.06);
+            background: #0d101a;
+            transition: all 0.3s ease;
+            aspect-ratio: 16 / 9;
+            width: 100%;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 6px;
+        }
+        .ip-gallery .gallery-right-bottom:hover {
+            border-color: rgba(120, 80, 255, 0.12);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+        .ip-gallery .gallery-right-bottom img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+            background: #0d101a;
+        }
+
+        /* ============================================================
+          AE影视特效设计 — 使用视频预览链接 (iframe)
+          ============================================================ */
+        .ae-showcase {
+            background: rgba(20, 24, 48, 0.15);
+            border-radius: 2rem;
+            padding: 2rem 2.2rem 2.2rem 2.2rem;
+            border: 1px solid rgba(120, 80, 255, 0.06);
+            transition: all 0.3s ease;
+            width: 100%;
+            position: relative;
+        }
+        .ae-showcase:hover {
+            border-color: rgba(120, 80, 255, 0.12);
+            background: rgba(24, 28, 56, 0.25);
+        }
+
+        .ae-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.6rem;
+            border-bottom: 1px solid rgba(120, 80, 255, 0.06);
+            flex-wrap: wrap;
+            gap: 0.5rem 1rem;
+        }
+        .ae-header .number {
+            font-size: 0.9rem;
+            font-weight: 500;
+            letter-spacing: 0.12em;
+            color: #a8b0c4;
+            text-transform: uppercase;
+            font-family: 'Inter', monospace;
+        }
+        .ae-header .number .num {
+            font-size: 1.8rem;
+            font-weight: 400;
+            color: #b8c0d4;
+            margin-right: 6px;
+            letter-spacing: 0;
+        }
+        .ae-header .tagline { display: none; }
+
+        .ae-carousel-wrapper {
+            position: relative;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.01);
+            backdrop-filter: blur(2px);
+            padding: 20px 0;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4), inset 0 0 0 1px rgba(255, 255, 255, 0.03);
+            perspective: 1200px;
+            overflow: hidden;
+        }
+        .ae-carousel-container {
+            position: relative;
+            width: 100%;
+            height: 460px;
+            overflow: visible;
+            cursor: grab;
+            touch-action: none;
+        }
+        .ae-carousel-container:active { cursor: grabbing; }
+
+        .ae-card {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            width: 400px;
+            height: 300px;
+            border-radius: 18px;
+            overflow: visible !important;
+            background: transparent;
+            transform-origin: center center;
+            will-change: transform, filter, opacity;
+            transition: transform 0.55s cubic-bezier(0.23, 1, 0.32, 1),
+                filter 0.55s cubic-bezier(0.23, 1, 0.32, 1),
+                opacity 0.55s cubic-bezier(0.23, 1, 0.32, 1);
+            backface-visibility: hidden;
+            display: flex;
+            flex-direction: column;
+            isolation: isolate;
+            border: 1px solid transparent;
+            background: #120F17;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        /* ---- 发光层 ---- */
+        .ae-card::before,
+        .ae-card::after,
+        .ae-card .edge-light {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            transition: opacity 0.35s ease-out;
+            pointer-events: none;
+            z-index: 2;
+        }
+        .ae-card:not(:hover):not(.sweep-active)::before,
+        .ae-card:not(:hover):not(.sweep-active)::after,
+        .ae-card:not(:hover):not(.sweep-active) .edge-light { opacity: 0; }
+
+        .ae-card::before {
+            border: 1px solid transparent;
+            background:
+                linear-gradient(#120F17 0 100%) padding-box,
+                linear-gradient(rgb(255 255 255 / 0%) 0% 100%) border-box,
+                var(--gradient-one, radial-gradient(at 80% 55%, hsla(268, 100%, 76%, 1) 0px, transparent 50%)) border-box,
+                var(--gradient-two, radial-gradient(at 69% 34%, hsla(349, 100%, 74%, 1) 0px, transparent 50%)) border-box,
+                var(--gradient-three, radial-gradient(at 8% 6%, hsla(136, 100%, 78%, 1) 0px, transparent 50%)) border-box,
+                var(--gradient-four, radial-gradient(at 41% 38%, hsla(192, 100%, 64%, 1) 0px, transparent 50%)) border-box,
+                var(--gradient-five, radial-gradient(at 86% 85%, hsla(186, 100%, 74%, 1) 0px, transparent 50%)) border-box,
+                var(--gradient-six, radial-gradient(at 82% 18%, hsla(52, 100%, 65%, 1) 0px, transparent 50%)) border-box,
+                var(--gradient-seven, radial-gradient(at 51% 4%, hsla(12, 100%, 72%, 1) 0px, transparent 50%)) border-box,
+                var(--gradient-base, linear-gradient(#c299ff 0 100%)) border-box;
+            mask-image: none !important;
+            opacity: 0.6;
+            z-index: 2;
+        }
+
+        .ae-card::after {
+            border: 1px solid transparent;
+            background:
+                var(--gradient-one, radial-gradient(at 80% 55%, hsla(268, 100%, 76%, 1) 0px, transparent 50%)) padding-box,
+                var(--gradient-two, radial-gradient(at 69% 34%, hsla(349, 100%, 74%, 1) 0px, transparent 50%)) padding-box,
+                var(--gradient-three, radial-gradient(at 8% 6%, hsla(136, 100%, 78%, 1) 0px, transparent 50%)) padding-box,
+                var(--gradient-four, radial-gradient(at 41% 38%, hsla(192, 100%, 64%, 1) 0px, transparent 50%)) padding-box,
+                var(--gradient-five, radial-gradient(at 86% 85%, hsla(186, 100%, 74%, 1) 0px, transparent 50%)) padding-box,
+                var(--gradient-six, radial-gradient(at 82% 18%, hsla(52, 100%, 65%, 1) 0px, transparent 50%)) padding-box,
+                var(--gradient-seven, radial-gradient(at 51% 4%, hsla(12, 100%, 72%, 1) 0px, transparent 50%)) padding-box,
+                var(--gradient-base, linear-gradient(#c299ff 0 100%)) padding-box;
+            mask-image: none !important;
+            opacity: 0.25;
+            mix-blend-mode: soft-light;
+            z-index: 1;
+        }
+
+        .ae-card .edge-light {
+            inset: calc(var(--glow-padding) * -1);
+            pointer-events: none;
+            z-index: 3;
+            mask-image: none !important;
+            opacity: 0.4;
+            mix-blend-mode: plus-lighter;
+            background: transparent;
+        }
+        .ae-card .edge-light::before {
+            content: "";
+            position: absolute;
+            inset: var(--glow-padding);
+            border-radius: inherit;
+            box-shadow:
+                inset 0 0 0 1px var(--glow-color, hsl(40deg 80% 80% / 100%)),
+                inset 0 0 1px 0 var(--glow-color-60, hsl(40deg 80% 80% / 60%)),
+                inset 0 0 3px 0 var(--glow-color-50, hsl(40deg 80% 80% / 50%)),
+                inset 0 0 6px 0 var(--glow-color-40, hsl(40deg 80% 80% / 40%)),
+                inset 0 0 15px 0 var(--glow-color-30, hsl(40deg 80% 80% / 30%)),
+                inset 0 0 25px 2px var(--glow-color-20, hsl(40deg 80% 80% / 20%)),
+                inset 0 0 50px 2px var(--glow-color-10, hsl(40deg 80% 80% / 10%)),
+                0 0 1px 0 var(--glow-color-60, hsl(40deg 80% 80% / 60%)),
+                0 0 3px 0 var(--glow-color-50, hsl(40deg 80% 80% / 50%)),
+                0 0 6px 0 var(--glow-color-40, hsl(40deg 80% 80% / 40%)),
+                0 0 15px 0 var(--glow-color-30, hsl(40deg 80% 80% / 30%)),
+                0 0 25px 2px var(--glow-color-20, hsl(40deg 80% 80% / 20%)),
+                0 0 50px 2px var(--glow-color-10, hsl(40deg 80% 80% / 10%));
+            background: transparent;
+        }
+        .ae-card:hover::before { opacity: 0.9; }
+        .ae-card:hover::after { opacity: 0.4; }
+        .ae-card:hover .edge-light { opacity: 0.7; }
+
+        /* ---- 视频卡片 (使用 iframe 直接嵌入预览链接) ---- */
+        .ae-card .video-wrapper {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            z-index: 5;
+            border-radius: inherit;
+            overflow: hidden;
+            background: #0a0a18;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .ae-card .video-wrapper iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            border-radius: inherit;
+            display: block;
+            pointer-events: auto;
+            background: #0a0a18;
+        }
+
+        /* ---- Canvas 特效 (非视频卡片) ---- */
+        .ae-card canvas {
+            width: 100%;
+            height: 100%;
+            display: block;
+            background: #0a0a18;
+            border-radius: inherit;
+            position: relative;
+            z-index: 0;
+        }
+
+        .ae-card .card-label {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 12px 18px 16px;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.5) 0%, transparent 100%);
+            pointer-events: none;
+            z-index: 10;
+        }
+        .ae-card .card-label span {
+            font-size: 15px;
+            font-weight: 600;
+            color: #fff;
+            text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7);
+            display: inline-block;
+            padding: 4px 18px;
+            border-radius: 20px;
+            background: rgba(0, 0, 0, 0.25);
+            backdrop-filter: blur(6px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .ae-btn-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(12px);
+            color: #fff;
+            font-size: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.25s ease;
+            z-index: 20;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5), inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+            opacity: 0.4;
+        }
+        .ae-btn-nav:hover {
+            background: rgba(255, 255, 255, 0.12);
+            opacity: 1;
+            transform: translateY(-50%) scale(1.08);
+        }
+        .ae-btn-nav:active { transform: translateY(-50%) scale(0.92); }
+        .ae-btn-nav.prev { left: 18px; }
+        .ae-btn-nav.next { right: 18px; }
+        .ae-btn-nav svg {
+            width: 24px;
+            height: 24px;
+            fill: none;
+            stroke: #fff;
+            stroke-width: 2.4;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .ae-indicators {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            margin-top: 22px;
+            padding: 4px 0;
+        }
+        .ae-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.15);
+            border: none;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            padding: 0;
+        }
+        .ae-dot.active {
+            background: #a78bfa;
+            width: 38px;
+            border-radius: 6px;
+            box-shadow: 0 0 24px rgba(167, 139, 250, 0.3);
+        }
+        .ae-dot:hover { background: rgba(255, 255, 255, 0.35); transform: scale(1.2); }
+        .ae-dot.active:hover { transform: scale(1); }
+
+        /* ============================================================
+          轮播基础样式 (视觉传达设计使用)
+          ============================================================ */
+        .carousel-container {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+            touch-action: none;
+        }
+        .carousel-track {
+            display: flex;
+            transition: transform 0.55s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            will-change: transform;
+            cursor: grab;
+            height: 100%;
+        }
+        .carousel-track:active { cursor: grabbing; }
+        .carousel-slide {
+            flex: 0 0 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4px;
+        }
+        .carousel-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            background: #0d101a;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            image-rendering: -webkit-optimize-contrast;
+            image-rendering: crisp-edges;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            transform: translateZ(0);
+        }
+        .carousel-slide img:hover { transform: scale(1.01); }
+
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 10;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(20, 24, 36, 0.6);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 1.2rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.25s ease;
+            user-select: none;
+            font-family: 'Inter', sans-serif;
+            opacity: 0;
+            pointer-events: none;
+        }
+        .carousel-container:hover .carousel-btn { opacity: 1; pointer-events: auto; }
+        .carousel-btn:hover {
+            background: rgba(100, 60, 200, 0.6);
+            border-color: rgba(180, 140, 255, 0.2);
+            transform: translateY(-50%) scale(1.05);
+            color: #fff;
+        }
+        .carousel-btn:active { transform: translateY(-50%) scale(0.92); }
+        .carousel-btn.prev { left: 12px; }
+        .carousel-btn.next { right: 12px; }
+
+        .carousel-dots {
+            position: absolute;
+            bottom: 16px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+            display: flex;
+            gap: 8px;
+        }
+        .carousel-dots .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.15);
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            padding: 0;
+        }
+        .carousel-dots .dot.active {
+            background: #a78bfa;
+            transform: scale(1.25);
+            box-shadow: 0 0 16px rgba(140, 80, 220, 0.3);
+        }
+        .carousel-dots .dot:hover { background: rgba(180, 140, 255, 0.4); }
+
+        /* ============================================================
+                  LIGHTBOX
+                  ============================================================ */
+        .lightbox-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.92);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            z-index: 9999;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.35s ease;
+            padding: 40px;
+        }
+        .lightbox-overlay.open { display: flex; opacity: 1; }
+        .lightbox-overlay .lightbox-close {
+            position: absolute;
+            top: 24px;
+            right: 32px;
+            font-size: 2rem;
+            color: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: color 0.2s ease;
+            background: none;
+            border: none;
+            font-family: inherit;
+            line-height: 1;
+        }
+        .lightbox-overlay .lightbox-close:hover { color: #fff; }
+        .lightbox-overlay .lightbox-img {
+            max-width: 90vw;
+            max-height: 85vh;
+            object-fit: contain;
+            border-radius: 16px;
+            box-shadow: 0 32px 80px rgba(0, 0, 0, 0.8);
+            animation: lightboxIn 0.4s ease;
+            user-select: none;
+            image-rendering: -webkit-optimize-contrast;
+            image-rendering: crisp-edges;
+        }
+        @keyframes lightboxIn {
+            0% { transform: scale(0.92); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .lightbox-overlay .lightbox-counter {
+            position: absolute;
+            bottom: 32px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: rgba(255, 255, 255, 0.3);
+            font-size: 0.85rem;
+            letter-spacing: 0.05em;
+            font-weight: 300;
+            font-family: 'Inter', 'MiSans', sans-serif;
+        }
+
+        /* ============================================================
+          荣誉证书板块
+          ============================================================ */
+        .honor-section {
+            background: rgba(20, 24, 48, 0.15);
+            border-radius: 2rem;
+            padding: 2.5rem 2.5rem 2.8rem 2.5rem;
+            border: 1px solid rgba(120, 80, 255, 0.06);
+            transition: all 0.3s ease;
+            width: 100%;
+            margin-top: 64px;
+        }
+        .honor-section:hover {
+            border-color: rgba(120, 80, 255, 0.12);
+            background: rgba(24, 28, 56, 0.25);
+        }
+
+        .honor-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.6rem;
+            border-bottom: 1px solid rgba(120, 80, 255, 0.06);
+            flex-wrap: wrap;
+            gap: 0.5rem 1rem;
+        }
+        .honor-header .number {
+            font-size: 0.7rem;
+            font-weight: 400;
+            letter-spacing: 0.15em;
+            color: #5a6378;
+            text-transform: uppercase;
+            font-family: 'Inter', monospace;
+        }
+        .honor-header .number .num {
+            font-size: 1.6rem;
+            font-weight: 300;
+            color: #3a4158;
+            margin-right: 6px;
+            letter-spacing: 0;
+        }
+        .honor-header .tagline {
+            font-size: 0.65rem;
+            font-weight: 400;
+            letter-spacing: 0.15em;
+            color: rgba(160, 140, 255, 0.35);
+            background: rgba(120, 80, 255, 0.04);
+            padding: 0.25rem 1.2rem;
+            border-radius: 100px;
+            border: 1px solid rgba(120, 80, 255, 0.04);
+            text-transform: uppercase;
+        }
+
+        .honor-content {
+            display: flex;
+            flex-direction: column;
+            gap: 1.8rem;
+        }
+
+        .honor-text {
+            max-width: 80%;
+        }
+        .honor-text h3 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: #e8ecf2;
+            margin-bottom: 0.3rem;
+        }
+        .honor-text h3 .highlight {
+            background: linear-gradient(135deg, #fcd34d, #f59e0b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .honor-text p {
+            font-size: 1rem;
+            color: #b0b8cc;
+            line-height: 1.7;
+        }
+        .honor-text .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 12px;
+            margin-top: 0.8rem;
+        }
+        .honor-text .tags span {
+            background: #1a1f2b;
+            padding: 4px 18px;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            color: #a8b0c4;
+            border: 1px solid #252b3a;
+            letter-spacing: 0.02em;
+        }
+
+        .honor-gallery {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .honor-card {
+            border-radius: 1.2rem;
+            overflow: hidden;
+            border: 1px solid rgba(120, 80, 255, 0.06);
+            background: #0d101a;
+            transition: all 0.3s ease;
+            aspect-ratio: 4 / 3;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .honor-card:hover {
+            border-color: rgba(120, 80, 255, 0.15);
+            transform: scale(1.01);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        }
+        .honor-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+            background: #0d101a;
+            padding: 8px;
+        }
+        .honor-card .honor-label {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 0.8rem 1rem 0.7rem 1rem;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.7) 70%);
+            color: #e8ecf2;
+            font-size: 0.7rem;
+            font-weight: 500;
+            letter-spacing: 0.04em;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            z-index: 2;
+        }
+        .honor-card .honor-label .badge {
+            font-size: 0.45rem;
+            background: rgba(251, 191, 36, 0.15);
+            color: #fbbf24;
+            padding: 0.05rem 0.6rem;
+            border-radius: 100px;
+            border: 1px solid rgba(251, 191, 36, 0.1);
+            font-weight: 500;
+            letter-spacing: 0.04em;
+        }
+
+        /* 荣誉证书响应式 */
+        @media (max-width: 768px) {
+            .honor-section { padding: 1.5rem 1rem 1.8rem 1rem; border-radius: 1.5rem; }
+            .honor-header { flex-direction: column; align-items: flex-start; }
+            .honor-text { max-width: 100%; }
+            .honor-text h3 { font-size: 1.4rem; }
+            .honor-gallery { grid-template-columns: 1fr 1fr; gap: 1rem; }
+            .honor-card { aspect-ratio: 4 / 3; }
+        }
+
+        @media (max-width: 480px) {
+            .honor-gallery { grid-template-columns: 1fr; }
+            .honor-card { aspect-ratio: 4 / 3; max-height: 240px; }
+            .honor-text h3 { font-size: 1.2rem; }
+            .honor-card .honor-label { font-size: 0.6rem; padding: 0.5rem 0.6rem 0.4rem 0.6rem; }
+        }
+
+        /* ===== 其他板块 ===== */
+        .grid-3col {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+        }
+        .grid-4col {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 28px;
+        }
+
+        .intro-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 48px;
+            align-items: center;
+        }
+        .intro-avatar {
+            width: 100%;
+            max-width: 240px;
+            aspect-ratio: 1/1.2;
+            border-radius: 24px;
+            overflow: hidden;
+            border: 1px solid #2a2f3e;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+            background: #1e2230;
+        }
+        .intro-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .intro-text h2 {
+            font-size: 2.4rem;
+            font-weight: 500;
+            margin-bottom: 0.3rem;
+            color: #e8ecf2;
+            font-family: 'Inter', 'MiSans', sans-serif;
+        }
+        .intro-text .badge {
+            display: inline-block;
+            background: #1e2230;
+            padding: 4px 16px;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 400;
+            color: #a8b0c4;
+            border: 1px solid #2a2f3e;
+            margin-bottom: 20px;
+            font-family: 'Inter', 'MiSans', sans-serif;
+        }
+        .intro-text p {
+            font-size: 1.05rem;
+            color: #b8c0d0;
+            max-width: 540px;
+            margin-bottom: 20px;
+            font-family: 'Inter', 'MiSans', sans-serif;
+        }
+        .intro-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px 32px;
+            font-size: 0.9rem;
+            color: #8a93a8;
+            border-top: 1px solid #1e2230;
+            padding-top: 20px;
+            font-family: 'Inter', 'MiSans', sans-serif;
+        }
+        .intro-meta span { display: flex; align-items: center; gap: 6px; }
+
+        /* ===== 核心能力 ===== */
+        .skill-item {
+            background: #131720;
+            padding: 28px 24px;
+            border-radius: 20px;
+            border: 1px solid #1e2230;
+            transition: border 0.2s, background 0.2s;
+            font-family: 'Inter', 'MiSans', sans-serif;
+        }
+        .skill-item:hover { border-color: #3a4158; background: #181d28; }
+        .skill-item h4 {
+            font-weight: 500;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: #e8ecf2;
+        }
+        .skill-item p {
+            color: #9aa3b8;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .process-step {
+            text-align: center;
+            padding: 16px 8px;
+            font-family: 'Inter', 'MiSans', sans-serif;
+        }
+        .process-step .num {
+            font-size: 2.6rem;
+            font-weight: 300;
+            color: #3a4158;
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+        .process-step h5 {
+            font-weight: 500;
+            font-size: 1.05rem;
+            margin-bottom: 4px;
+            color: #d0d6e4;
+        }
+        .process-step p {
+            font-size: 0.9rem;
+            color: #7a8398;
+            max-width: 200px;
+            margin: 0 auto;
+        }
+
+        .contact-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 24px 40px;
+            background: #131720;
+            padding: 32px 40px;
+            border-radius: 32px;
+            border: 1px solid #1e2230;
+            font-family: 'Inter', 'MiSans', sans-serif;
+        }
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        .contact-item .icon {
+            width: 44px;
+            height: 44px;
+            background: #1a1f2b;
+            border-radius: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: #b8c0d4;
+            border: 1px solid #252b3a;
+        }
+        .contact-item .info .label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            color: #5a6378;
+            letter-spacing: 0.04em;
+        }
+        .contact-item .info .value {
+            font-weight: 450;
+            color: #d0d6e4;
+        }
+
+        footer {
+            text-align: center;
+            padding: 24px 0;
+            font-size: 0.8rem;
+            color: #4a5268;
+            border-top: 1px solid #1a1f2b;
+            font-family: 'Inter', 'MiSans', sans-serif;
+        }
+
+        /* ============================================================
+                  AOS 入场动画样式
+                  ============================================================ */
+        .aos-init {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s cubic-bezier(0.23, 1, 0.32, 1),
+                transform 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        .aos-animate {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .aos-delay-1 { transition-delay: 0.08s; }
+        .aos-delay-2 { transition-delay: 0.16s; }
+        .aos-delay-3 { transition-delay: 0.24s; }
+        .aos-delay-4 { transition-delay: 0.32s; }
+        .aos-delay-5 { transition-delay: 0.40s; }
+        .aos-delay-6 { transition-delay: 0.48s; }
+        .aos-delay-7 { transition-delay: 0.56s; }
+        .aos-delay-8 { transition-delay: 0.64s; }
+
+        .aos-img {
+            opacity: 0;
+            transform: scale(0.96);
+            transition: opacity 0.9s cubic-bezier(0.23, 1, 0.32, 1),
+                transform 0.9s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        .aos-img.aos-animate {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* ============================================================
+                 响应式全局
+                 ============================================================ */
+        @media (max-width: 1024px) {
+            .grid-4col { grid-template-columns: repeat(2, 1fr); }
+            .grid-3col { grid-template-columns: 1fr 1fr; }
+            .work-card { grid-template-columns: 1fr; gap: 0; }
+            .work-card .work-info { padding: 24px 28px 32px; }
+            .work-card.no-box .carousel-container { min-height: 300px; }
+            .work-card.no-box .carousel-slide { min-height: 300px; }
+            .work-card.no-box .carousel-slide img { max-height: 420px; }
+            .showcase-layout .left-col h2 { font-size: 2rem; }
+            .showcase-card { width: 85%; }
+            .ae-card { width: 320px; height: 240px; }
+            .ae-carousel-container { height: 380px; }
+            .ae-btn-nav { width: 42px; height: 42px; }
+            .ae-btn-nav.prev { left: 14px; }
+            .ae-btn-nav.next { right: 14px; }
+            .ae-showcase { padding: 1.5rem 1.5rem 1.8rem 1.5rem; }
+        }
+
+        @media (max-width: 820px) {
+            .showcase-layout { flex-direction: column; gap: 2.5rem; }
+            .showcase-layout .left-col h2 { font-size: 1.8rem; }
+            .showcase-layout .right-col { gap: 1.5rem; }
+            .showcase-card { width: 100%; margin-left: 0 !important; margin-right: 0 !important; margin: 0 auto; }
+        }
+
+        @media (max-width: 768px) {
+            .container { padding: 0 20px; }
+            .intro-grid { grid-template-columns: 1fr; text-align: center; }
+            .intro-avatar { margin: 0 auto; }
+            .intro-text p { margin-left: auto; margin-right: auto; }
+            .intro-meta { justify-content: center; }
+            .grid-3col { grid-template-columns: 1fr; }
+            .grid-4col { grid-template-columns: 1fr; }
+            .contact-grid { flex-direction: column; align-items: flex-start; }
+            section { padding: 60px 0; }
+            .work-card { border-radius: 20px; }
+            .work-card .work-info { padding: 20px 22px 26px; }
+            .work-info h3 { font-size: 1.3rem; }
+            .work-info .number .num { font-size: 1.2rem; }
+            .lightbox-overlay { padding: 20px; }
+            .lightbox-overlay .lightbox-img { max-width: 95vw; max-height: 80vh; }
+            .lightbox-overlay .lightbox-close { top: 16px; right: 20px; font-size: 1.6rem; }
+            .work-card.no-box .carousel-container { min-height: 240px; border-radius: 16px; }
+            .work-card.no-box .carousel-slide { min-height: 240px; }
+            .work-card.no-box .carousel-slide img { max-height: 340px; }
+            .work-card.no-box .work-info h3 { font-size: 1.6rem; }
+            .work-card.no-box .work-info p { font-size: 0.9rem; }
+            .ae-card { width: 240px; height: 180px; }
+            .ae-carousel-container { height: 280px; }
+            .ae-showcase { padding: 1.2rem 1rem 1.5rem 1rem; border-radius: 1.5rem; }
+            .ae-header { flex-direction: column; align-items: flex-start; gap: 0.3rem; }
+            .ae-btn-nav { width: 36px; height: 36px; opacity: 0.7; }
+            .ae-btn-nav svg { width: 18px; height: 18px; }
+            .ae-btn-nav.prev { left: 8px; }
+            .ae-btn-nav.next { right: 8px; }
+            .ae-card .card-label span { font-size: 11px; padding: 2px 12px; }
+            .ae-dot { width: 10px; height: 10px; }
+            .ae-dot.active { width: 28px; }
+            .ae-indicators { gap: 10px; margin-top: 16px; }
+            .ip-showcase { padding: 1.2rem 1rem 1.5rem 1rem; border-radius: 1.5rem; }
+            .ip-header { flex-direction: column; align-items: flex-start; }
+            .ip-main .ip-avatar { flex: 0 0 150px; width: 150px; }
+            .ip-gallery .gallery-right-top { flex-direction: column; }
+            .ip-gallery .gallery-right-top .item { aspect-ratio: 16 / 9; width: 100%; }
+            .ip-gallery .gallery-left { aspect-ratio: 3 / 4; max-height: 300px; }
+            .ip-gallery .gallery-right-bottom { aspect-ratio: 16 / 9; }
+            .ip-main .ip-info .ip-desc { font-size: 0.9rem; }
+            .ip-gallery .gallery-right-top .item { padding: 4px; }
+            .ip-gallery .gallery-right-bottom { padding: 4px; }
+        }
+
+        @media (max-width: 480px) {
+            .work-info { padding: 16px 18px 22px; }
+            .work-info h3 { font-size: 1.1rem; }
+            .work-info p { font-size: 0.85rem; }
+            .work-info .tags span { font-size: 0.6rem; padding: 2px 12px; }
+            section { padding: 50px 0; }
+            .section-title { font-size: 1.8rem; margin-bottom: 36px; }
+            .lightbox-overlay .lightbox-close { top: 12px; right: 16px; font-size: 1.4rem; }
+            .carousel-btn { width: 28px; height: 28px; font-size: 0.7rem; }
+            .work-card.no-box .carousel-container { min-height: 180px; border-radius: 12px; }
+            .work-card.no-box .carousel-slide { min-height: 180px; }
+            .work-card.no-box .carousel-slide img { max-height: 260px; }
+            .work-card.no-box .work-info h3 { font-size: 1.3rem; }
+            .showcase-layout .left-col h2 { font-size: 1.5rem; }
+            .showcase-layout .left-col p { font-size: 0.9rem; }
+            .showcase-card { aspect-ratio: 16 / 9; border-radius: 1.2rem; }
+            .ae-card { width: 170px; height: 128px; }
+            .ae-carousel-container { height: 220px; }
+            .ae-btn-nav { display: none; }
+            .ae-card .card-label span { font-size: 9px; padding: 1px 8px; }
+            .ae-indicators { gap: 8px; margin-top: 12px; }
+            .ae-dot { width: 8px; height: 8px; }
+            .ae-dot.active { width: 22px; }
+            .ip-main .ip-avatar { flex: 0 0 120px; width: 120px; }
+            .ip-main { gap: 1.2rem; }
+            .ip-gallery .gallery-left { aspect-ratio: 3 / 4; max-height: 240px; }
+            .ip-gallery .gallery-right-top .item { aspect-ratio: 16 / 9; }
+            .ip-gallery .gallery-right-bottom { aspect-ratio: 16 / 9; }
+            .ip-main .ip-info .ip-name { font-size: 1.2rem; }
+            .ip-main .ip-info .ip-desc { font-size: 0.8rem; }
+            .ip-gallery .gallery-right-top .item { padding: 3px; }
+            .ip-gallery .gallery-right-bottom { padding: 3px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== HERO 头部 ===== -->
+    <header class="hero-section">
+        <div id="particles-root" class="hero-particles"></div>
+        <div class="frosted-glass"></div>
+
+        <div class="hero-content">
+            <div class="hero-title-row">
+                <span class="hero-title-bold">JIALING LIU</span>
+                <span class="hero-title-light">PORTFOLIO</span>
+            </div>
+            <div class="hero-sub">BRAND DESIGN · DIGITAL MEDIA</div>
+            <div class="hero-desc">
+                <span>DESIGN INTERN</span>
+                <span class="dot"></span>
+                <span>AWARD WINNER</span>
+                <span class="dot"></span>
+                <span>VISUAL COMMUNICATION</span>
+            </div>
+        </div>
+        <div class="scroll-hint">SCROLL</div>
+    </header>
+
+    <!-- ===== 主内容 ===== -->
+    <main>
+
+        <!-- 个人介绍 -->
+        <section>
+            <div class="container">
+                <div class="intro-grid">
+                    <div class="intro-avatar aos-init aos-animate">
+                        <img src="https://i.postimg.cc/9FbBnWW4/6-0lan-di-zheng-jian-zhao.jpg" alt="刘嘉玲 证件照" class="aos-img aos-animate" />
+                    </div>
+                    <div class="intro-text aos-init aos-animate aos-delay-1">
+                        <h2>刘嘉玲</h2>
+                        <div class="badge">数字媒体技术 · 专科在读</div>
+                        <p>现就读于广东文理职业学院。善于捕捉品牌调性，将视觉传达、UI界面与动态设计融合。曾获第五届粤港澳大湾区艺术节省级二等奖，作品收录于艺术节作品集。</p>
+                        <div class="intro-meta">
+                            <span>📅 2006.05</span>
+                            <span>📍 惠州</span>
+                            <span>📧 3044174941@qq.com</span>
+                            <span>📞 13431699045</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 核心能力（每个卡片独立触发动画） -->
+        <section style="padding-top: 0;">
+            <div class="container">
+                <h3 class="section-title aos-init aos-animate">核心能力</h3>
+                <div class="grid-3col">
+                    <div class="skill-item aos-init aos-animate aos-delay-1"><h4>🎨 视觉传达 · 城韵系列</h4><p>基于“城韵”主题的视觉实践，熟练运用 PS / AI 完成海报、版式与光影色彩编排，作品获省级二等奖。</p></div>
+                    <div class="skill-item aos-init aos-animate aos-delay-2"><h4>🧩 IP 形象 · 叶桃桃家族</h4><p>从角色设定到三视图、表情包与场景延展，打造完整 IP 视觉体系，适配文创、社媒与轻量游戏。</p></div>
+                    <div class="skill-item aos-init aos-animate aos-delay-3"><h4>📦 3D 建模 · 产品场景</h4><p>使用 3D Max 构建品牌陈列与概念场景，探索光影与材质，辅助视觉立体化呈现。</p></div>
+                    <div class="skill-item aos-init aos-animate aos-delay-4"><h4>🎞️ AE 影视特效 · 动态视觉</h4><p>After Effects 动态图形与特效合成，涵盖火焰舞动、万花筒等风格化效果，制作品牌动态内容。</p></div>
+                    <div class="skill-item aos-init aos-animate aos-delay-5"><h4>📱 项目经历 · 拍摄与运营</h4><p>从静物拍摄、PS 精修到小红书/公众号运营，结合数据复盘优化内容，提升互动率。</p></div>
+                    <div class="skill-item aos-init aos-animate aos-delay-6"><h4>🏆 荣誉与作品集包装</h4><p>省级奖项背书，擅长将项目梳理为叙事型作品集，突出策略与视觉亮点，适配求职与提案。</p></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+        作品展示
+        ============================================================ -->
+        <section style="background: #0a0d15;">
+            <div class="container">
+                <h3 class="section-title aos-init aos-animate">作品展示</h3>
+
+                <div class="works-grid">
+
+                    <!-- 01 · 视觉传达设计 -->
+                    <div class="work-card no-box aos-init aos-animate aos-delay-1" id="work-visual-comm">
+                        <div class="work-info">
+                            <div class="number"><span class="num">01</span> 视觉传达设计</div>
+                            <p>该系列作品荣获第五届粤港澳大湾区艺术节（绘画类）省级二等奖。作品以“城韵”为主题，运用色彩对比、光影层次与场景构图，生动展现了城市的人文风貌与艺术韵律，从全省两千余份参赛作品中脱颖而出。</p>
+                            <div class="tags"><span>PS</span><span>AI</span><span>版式</span></div>
+                        </div>
+                        <div class="work-visual">
+                            <div class="carousel-container" id="carousel1">
+                                <div class="carousel-track" id="carouselTrack1">
+                                    <div class="carousel-slide"><img src="https://i.postimg.cc/wxwyBmj8/xiao-pai-qiu-hai-bao1.jpg" alt="小排球海报" data-index="0" loading="lazy" class="aos-img" /></div>
+                                    <div class="carousel-slide"><img src="https://i.postimg.cc/Y9kGvNFc/jiao-se-zhan-shi-liu-jia-ling-shu-mei3-202409070230.jpg" alt="角色展示" data-index="1" loading="lazy" class="aos-img" /></div>
+                                    <div class="carousel-slide"><img src="https://i.postimg.cc/ydPJcJhK/sai-bo-feng.jpg" alt="赛博风" data-index="2" loading="lazy" class="aos-img" /></div>
+                                </div>
+                                <button class="carousel-btn prev" id="carouselPrev1" aria-label="上一张">‹</button>
+                                <button class="carousel-btn next" id="carouselNext1" aria-label="下一张">›</button>
+                                <div class="carousel-dots" id="carouselDots1">
+                                    <button class="dot active" data-index="0" aria-label="第1张"></button>
+                                    <button class="dot" data-index="1" aria-label="第2张"></button>
+                                    <button class="dot" data-index="2" aria-label="第3张"></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 02 · IP 设计 -->
+                    <div class="ip-showcase aos-init aos-animate aos-delay-2">
+                        <div class="ip-header">
+                            <div class="number"><span class="num">02</span> IP 设计</div>
+                            <span class="tagline">✦ 品牌吉祥物 · 社媒延展</span>
+                        </div>
+                        <div class="ip-main">
+                            <div class="ip-avatar">
+                                <img src="https://i.postimg.cc/2yxDDF0t/dong-zuo.png" alt="IP形象 · 叶桃桃" loading="lazy" class="aos-img" />
+                            </div>
+                            <div class="ip-info">
+                                <div class="ip-name"><span class="highlight">✦</span> 「叶桃桃」IP 家族</div>
+                                <div class="ip-role">🍑 软萌奇幻 · 治愈系</div>
+                                <div class="ip-desc">
+                                    叶桃桃是一个主打“软萌奇幻”治愈系风格的角色，适配文创周边、数字表情包、轻量级游戏形象等多元场景。她气质灵动亲和，且带有轻度奇幻感，采用2.5头身Q版比例与圆润亮瞳强化可爱记忆点，造型融合浅绿褶皱巫师帽、透明精灵翼与樱花粉双马尾，整体色调以浅薄荷绿与樱花粉为核心，低饱和高柔和的色彩适配多载体视觉呈现。
+                                </div>
+                                <div class="ip-tags"><span>Illustrator</span><span>角色设计</span><span>IP 家族</span></div>
+                            </div>
+                        </div>
+                        <div class="ip-gallery">
+                            <div class="gallery-label"><span>📰 作品延展</span><span class="line"></span></div>
+                            <div class="gallery-grid">
+                                <div class="gallery-left"><img src="https://i.postimg.cc/xjBxfbws/liu-jia-ling202409070230.jpg" alt="表情包系列" loading="lazy" class="aos-img" /></div>
+                                <div class="gallery-right">
+                                    <div class="gallery-right-top">
+                                        <div class="item"><img src="https://i.postimg.cc/6QznyDyN/F-yan-zhan1.png" alt="主角色" loading="lazy" class="aos-img" /></div>
+                                        <div class="item"><img src="https://i.postimg.cc/R0vwCMV5/chi-bang.png" alt="家族合影" loading="lazy" class="aos-img" /></div>
+                                    </div>
+                                    <div class="gallery-right-bottom"><img src="https://i.postimg.cc/7LX0fpbj/ping-mu-jie-tu-2026-06-21-231221.png" alt="海洋场景" loading="lazy" class="aos-img" /></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 03 · 3D Max 建模 -->
+                    <div class="showcase-layout aos-init aos-animate aos-delay-3">
+                        <div class="left-col">
+                            <div class="number"><span class="num">03</span> 3D Max 建模</div>
+                            <h2>产品展示 · <span class="highlight">概念场景</span></h2>
+                            <p>使用 3D Max 构建品牌产品陈列场景，包含光影与材质探索，辅助品牌视觉的立体化呈现。</p>
+                            <div class="tags"><span>3D Max</span><span>建模</span><span>渲染</span></div>
+                        </div>
+                        <div class="right-col">
+                            <div class="showcase-card"><div class="showcase-image"><img src="https://i.postimg.cc/v8ttMzKK/ping-mu-jie-tu-2026-01-05-113642.png" alt="3D建模场景01" loading="lazy" class="aos-img" /></div></div>
+                            <div class="showcase-card"><div class="showcase-image"><img src="https://i.postimg.cc/zGVCC1f8/ping-mu-jie-tu-2026-01-05-152938.png" alt="3D建模场景02" loading="lazy" class="aos-img" /></div></div>
+                            <div class="showcase-card"><div class="showcase-image"><img src="https://i.postimg.cc/wj7XXdBq/ping-mu-jie-tu-2026-01-05-160026.png" alt="3D建模场景03" loading="lazy" class="aos-img" /></div></div>
+                        </div>
+                    </div>
+
+                    <!-- 04 · AE影视特效设计 -->
+                    <div class="ae-showcase aos-init aos-animate aos-delay-4" id="ae-showcase">
+                        <div class="ae-header">
+                            <div class="number"><span class="num">04</span> AE影视特效设计</div>
+                        </div>
+                        <div class="ae-carousel-wrapper">
+                            <div class="ae-carousel-container" id="aeCarousel"></div>
+                            <button class="ae-btn-nav prev" id="aeBtnPrev" aria-label="上一个">
+                                <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+                            </button>
+                            <button class="ae-btn-nav next" id="aeBtnNext" aria-label="下一个">
+                                <svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg>
+                            </button>
+                        </div>
+                        <div class="ae-indicators" id="aeIndicators"></div>
+                    </div>
+
+                    <!-- 05 · 项目经历 -->
+                    <div class="showcase-layout aos-init aos-animate aos-delay-5" style="flex-direction: row-reverse;">
+                        <div class="left-col">
+                            <div class="number"><span class="num">05</span> 项目经历</div>
+                            <h2>产品拍摄 &amp; <span class="highlight">社媒运营</span></h2>
+                            <p>负责品牌产品的静物拍摄与后期精修，独立完成布光、构图与色彩管理。同时运营小红书账号，撰写文案、设计封面图、追踪数据复盘，通过视觉优化提升内容互动率。</p>
+                            <div class="tags"><span>摄影</span><span>PS精修</span><span>社媒运营</span><span>数据复盘</span></div>
+                        </div>
+                        <div class="right-col">
+                            <div class="showcase-card"><div class="showcase-image"><img src="https://i.postimg.cc/T2rsPKmt/27bc133bee9c380e03f7d4b8f3448fa5.jpg" alt="项目经历01" loading="lazy" class="aos-img" /></div></div>
+                            <div class="showcase-card"><div class="showcase-image"><img src="https://i.postimg.cc/02PBK9dm/59e9d8d290fe9ce699f054c8e83d7361.jpg" alt="项目经历02" loading="lazy" class="aos-img" /></div></div>
+                            <div class="showcase-card"><div class="showcase-image"><img src="https://i.postimg.cc/fTDrSMjY/adf52ef593df3d9f18c0dcd7f354325b.jpg" alt="项目经历03" loading="lazy" class="aos-img" /></div></div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+        荣誉证书板块
+        ============================================================ -->
+        <section style="background: #0a0d15; padding-top: 0;">
+            <div class="container">
+                <div class="honor-section aos-init aos-animate aos-delay-6">
+                    <div class="honor-header">
+                        <div class="number"><span class="num">🏆</span> 荣誉证书</div>
+                        <span class="tagline">✦ 省级奖项 · 作品收录</span>
+                    </div>
+
+                    <div class="honor-content">
+                        <div class="honor-text">
+                            <h3>第五届 <span class="highlight">粤港澳大湾区</span> 艺术节</h3>
+                            <p>作品《朝宗暮霞，城韵湾区》在第五届粤港澳大湾区艺术节（绘画类）中荣获省级二等奖。作品从全省2000余份参赛作品中脱颖而出（前10%-15%），并被收录于艺术节作品集。</p>
+                            <div class="tags">
+                                <span>🏅 省级二等奖</span>
+                                <span>📖 作品集收录</span>
+                                <span>🎨 绘画类</span>
+                            </div>
+                        </div>
+
+                        <div class="honor-gallery">
+                            <div class="honor-card">
+                                <img src="https://i.postimg.cc/jdZ6Z7BW/ping-mu-jie-tu-2026-06-23-150735.png" alt="荣誉证书1" loading="lazy" class="aos-img" />
+                                <div class="honor-label">
+                                    <span>📖 作品收录</span>
+                                    <span class="badge">艺术节</span>
+                                </div>
+                            </div>
+                            <div class="honor-card">
+                                <img src="https://i.postimg.cc/QCS7424w/ping-mu-jie-tu-2026-06-23-150955.png" alt="荣誉证书2" loading="lazy" class="aos-img" />
+                                <div class="honor-label">
+                                    <span>🏅 获奖证书</span>
+                                    <span class="badge">省级</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 设计流程 -->
+        <section>
+            <div class="container">
+                <h3 class="section-title aos-init aos-animate">设计流程</h3>
+                <div class="grid-4col">
+                    <div class="process-step aos-init aos-animate aos-delay-1"><div class="num">01</div><h5>调研 & 洞察</h5><p>品牌定位、用户偏好、竞品分析</p></div>
+                    <div class="process-step aos-init aos-animate aos-delay-2"><div class="num">02</div><h5>概念 & 草图</h5><p>头脑风暴、情绪板、手绘草图</p></div>
+                    <div class="process-step aos-init aos-animate aos-delay-3"><div class="num">03</div><h5>执行 & 细化</h5><p>软件实现、色彩版式、动态测试</p></div>
+                    <div class="process-step aos-init aos-animate aos-delay-4"><div class="num">04</div><h5>交付 & 复盘</h5><p>完稿输出、数据追踪、优化迭代</p></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 联系方式 -->
+        <section style="background: #0a0d15; padding-bottom: 100px;">
+            <div class="container">
+                <h3 class="section-title aos-init aos-animate">联系方式</h3>
+                <div class="contact-grid aos-init aos-animate aos-delay-1">
+                    <div class="contact-item"><div class="icon">📧</div><div class="info"><div class="label">邮箱</div><div class="value">3044174941@qq.com</div></div></div>
+                    <div class="contact-item"><div class="icon">📞</div><div class="info"><div class="label">电话</div><div class="value">13431699045</div></div></div>
+                    <div class="contact-item"><div class="icon">📍</div><div class="info"><div class="label">现居</div><div class="value">广东惠州</div></div></div>
+                    <div class="contact-item"><div class="icon">🎓</div><div class="info"><div class="label">院校</div><div class="value">广东文理职业学院</div></div></div>
+                </div>
+                <p style="margin-top: 32px; font-size: 0.85rem; color: #5a6378; text-align: center; letter-spacing: 0.02em;">
+                    期望职位：设计实习生 · 期望薪酬 3K-4K（面议）
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        © 2026 JIALING LIU · 品牌设计作品集
+    </footer>
+
+    <!-- ============================================================
+    LIGHTBOX
+    ============================================================ -->
+    <div class="lightbox-overlay" id="lightbox">
+        <button class="lightbox-close" id="lightboxClose">✕</button>
+        <img class="lightbox-img" id="lightboxImg" src="" alt="放大查看" />
+        <div class="lightbox-counter" id="lightboxCounter">1 / 3</div>
+    </div>
+
+    <!-- ===== 粒子脚本 (头部背景) ===== -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js">
+    </script>
+    <script>
+        // ============================================================
+        // 1. Three.js 粒子 (头部背景) — 性能优化版
+        // ============================================================
+        (function() {
+            const container = document.getElementById('particles-root');
+            if (!container) return;
+
+            const CONFIG = {
+                particleCount: 500,
+                spread: 14,
+                speed: 0.08,
+                colors: ['#f5e6b0', '#f0d89a', '#fce4b8', '#f8dda8', '#efd59a', '#faeac0'],
+                hoverFactor: 2.0,
+                baseSize: 1.0,
+                sizeRandomness: 0.5,
+                cameraDistance: 30,
+                rotationSpeed: 0.003
+            };
+
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(15, container.clientWidth / container.clientHeight, 0.1, 200);
+            camera.position.set(0, 0, CONFIG.cameraDistance);
+
+            const renderer = new THREE.WebGLRenderer({
+                alpha: true,
+                antialias: false,
+                powerPreference: "low-power"
+            });
+            renderer.setSize(container.clientWidth, container.clientHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+            renderer.setClearColor(0x000000, 0);
+            container.appendChild(renderer.domElement);
+
+            const resize = () => {
+                const w = container.clientWidth;
+                const h = container.clientHeight;
+                renderer.setSize(w, h);
+                camera.aspect = w / h;
+                camera.updateProjectionMatrix();
+            };
+            window.addEventListener('resize', resize);
+
+            const mouse = { x: 0, y: 0 };
+            let targetX = 0,
+                targetY = 0;
+            let currentX = 0,
+                currentY = 0;
+
+            const onMouseMove = (e) => {
+                const rect = container.getBoundingClientRect();
+                mouse.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+                mouse.y = -((e.clientY - rect.top) / rect.height) * 2 - 1;
+            };
+            const onMouseLeave = () => { mouse.x = 0;
+                mouse.y = 0; };
+
+            container.addEventListener('mousemove', onMouseMove);
+            container.addEventListener('mouseleave', onMouseLeave);
+            renderer.domElement.addEventListener('mousemove', onMouseMove);
+            renderer.domElement.addEventListener('mouseleave', onMouseLeave);
+
+            const hexToRgb = (hex) => {
+                const c = new THREE.Color(hex);
+                return { r: c.r, g: c.g, b: c.b };
+            };
+
+            function createStarTexture() {
+                const size = 64;
+                const canvas = document.createElement('canvas');
+                canvas.width = size;
+                canvas.height = size;
+                const ctx = canvas.getContext('2d');
+                ctx.clearRect(0, 0, size, size);
+                const cx = size / 2,
+                    cy = size / 2;
+                const outerRadius = size * 0.45,
+                    innerRadius = outerRadius * 0.4;
+                const spikes = 4;
+                ctx.beginPath();
+                for (let i = 0; i < spikes * 2; i++) {
+                    const radius = i % 2 === 0 ? outerRadius : innerRadius;
+                    const angle = (i / (spikes * 2)) * Math.PI * 2 - Math.PI / 2;
+                    const x = cx + radius * Math.cos(angle);
+                    const y = cy + radius * Math.sin(angle);
+                    if (i === 0) ctx.moveTo(x, y);
+                    else ctx.lineTo(x, y);
+                }
+                ctx.closePath();
+                const gradient = ctx.createRadialGradient(cx, cy, 0, cx, cy, outerRadius);
+                gradient.addColorStop(0, 'rgba(255,255,255,1)');
+                gradient.addColorStop(0.7, 'rgba(255,255,255,0.9)');
+                gradient.addColorStop(1, 'rgba(200,200,255,0.4)');
+                ctx.fillStyle = gradient;
+                ctx.fill();
+                const texture = new THREE.CanvasTexture(canvas);
+                texture.needsUpdate = true;
+                return texture;
+            }
+            const particleTexture = createStarTexture();
+
+            const count = CONFIG.particleCount;
+            const positions = new Float32Array(count * 3);
+            const colors = new Float32Array(count * 3);
+            const sizes = new Float32Array(count);
+            const phases = new Float32Array(count * 4);
+            const palette = CONFIG.colors;
+
+            for (let i = 0; i < count; i++) {
+                let x, y, z, len;
+                do {
+                    x = Math.random() * 2 - 1;
+                    y = Math.random() * 2 - 1;
+                    z = Math.random() * 2 - 1;
+                    len = x * x + y * y + z * z;
+                } while (len > 1 || len === 0);
+                const r = Math.cbrt(Math.random()) * CONFIG.spread;
+                positions[i * 3] = x * r;
+                positions[i * 3 + 1] = y * r;
+                positions[i * 3 + 2] = z * r * 1.5;
+                phases[i * 4] = Math.random() * Math.PI * 2;
+                phases[i * 4 + 1] = Math.random() * Math.PI * 2;
+                phases[i * 4 + 2] = Math.random() * Math.PI * 2;
+                phases[i * 4 + 3] = Math.random() * 0.5 + 0.5;
+                const col = hexToRgb(palette[Math.floor(Math.random() * palette.length)]);
+                colors[i * 3] = col.r;
+                colors[i * 3 + 1] = col.g;
+                colors[i * 3 + 2] = col.b;
+                sizes[i] = CONFIG.baseSize * (0.6 + Math.random() * CONFIG.sizeRandomness);
+            }
+
+            const initPositions = new Float32Array(positions);
+            const geometry = new THREE.BufferGeometry();
+            geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+            geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+            geometry.setAttribute('size', new THREE.BufferAttribute(sizes, 1));
+
+            const material = new THREE.PointsMaterial({
+                size: CONFIG.baseSize,
+                map: particleTexture,
+                blending: THREE.AdditiveBlending,
+                depthWrite: false,
+                transparent: true,
+                opacity: 0.9,
+                vertexColors: true,
+                sizeAttenuation: true,
+            });
+
+            const points = new THREE.Points(geometry, material);
+            scene.add(points);
+
+            const starCount = 300;
+            const starGeo = new THREE.BufferGeometry();
+            const starPos = new Float32Array(starCount * 3);
+            const starSizes = new Float32Array(starCount);
+            for (let i = 0; i < starCount; i++) {
+                starPos[i * 3] = (Math.random() - 0.5) * 300;
+                starPos[i * 3 + 1] = (Math.random() - 0.5) * 300;
+                starPos[i * 3 + 2] = (Math.random() - 0.5) * 300 - 80;
+                starSizes[i] = 0.15 + Math.random() * 0.3;
+            }
+            starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
+            starGeo.setAttribute('size', new THREE.BufferAttribute(starSizes, 1));
+
+            const starMat = new THREE.PointsMaterial({
+                color: 0x6688aa,
+                size: 0.25,
+                transparent: true,
+                opacity: 0.15,
+                blending: THREE.AdditiveBlending,
+                depthWrite: false,
+                sizeAttenuation: true,
+                map: particleTexture,
+            });
+            const stars = new THREE.Points(starGeo, starMat);
+            scene.add(stars);
+
+            let clock = new THREE.Clock();
+
+            const animate = () => {
+                requestAnimationFrame(animate);
+                const delta = clock.getDelta();
+                const elapsed = performance.now() / 1000 * CONFIG.speed;
+
+                const posAttr = geometry.attributes.position;
+                const array = posAttr.array;
+                for (let i = 0; i < count; i++) {
+                    const i3 = i * 3,
+                        i4 = i * 4;
+                    const phaseX = phases[i4],
+                        phaseY = phases[i4 + 1],
+                        phaseZ = phases[i4 + 2];
+                    const amp = phases[i4 + 3] * 0.8 + 0.2;
+                    const ix = initPositions[i3],
+                        iy = initPositions[i3 + 1],
+                        iz = initPositions[i3 + 2];
+                    const freq1 = 0.3 + phaseX * 0.2,
+                        freq2 = 0.4 + phaseY * 0.2,
+                        freq3 = 0.35 + phaseZ * 0.2;
+                    array[i3] = ix + Math.sin(elapsed * freq1 + phaseX) * amp * 0.6;
+                    array[i3 + 1] = iy + Math.cos(elapsed * freq2 + phaseY) * amp * 0.6;
+                    array[i3 + 2] = iz + Math.sin(elapsed * freq3 + phaseZ) * amp * 0.4;
+                }
+                posAttr.needsUpdate = true;
+
+                targetX = -mouse.x * CONFIG.hoverFactor;
+                targetY = -mouse.y * CONFIG.hoverFactor;
+                const lerp = 0.06;
+                currentX += (targetX - currentX) * lerp;
+                currentY += (targetY - currentY) * lerp;
+                points.position.x = currentX;
+                points.position.y = currentY;
+
+                points.rotation.x = Math.sin(elapsed * 0.00015) * 0.08;
+                points.rotation.y = Math.cos(elapsed * 0.0004) * 0.12;
+                points.rotation.z += CONFIG.rotationSpeed * delta * 30;
+                stars.rotation.y += 0.00012;
+
+                renderer.render(scene, camera);
+            };
+            animate();
+
+            const cleanup = () => {
+                window.removeEventListener('resize', resize);
+                container.removeEventListener('mousemove', onMouseMove);
+                container.removeEventListener('mouseleave', onMouseLeave);
+                renderer.domElement.removeEventListener('mousemove', onMouseMove);
+                renderer.domElement.removeEventListener('mouseleave', onMouseLeave);
+                if (container.contains(renderer.domElement)) {
+                    container.removeChild(renderer.domElement);
+                }
+                geometry.dispose();
+                material.dispose();
+                starGeo.dispose();
+                starMat.dispose();
+                renderer.dispose();
+            };
+            window.addEventListener('beforeunload', cleanup);
+        })();
+
+        // ============================================================
+        // 2. 轮播逻辑 (视觉传达设计)
+        // ============================================================
+        (function initCarousel() {
+            const track = document.getElementById('carouselTrack1');
+            const prevBtn = document.getElementById('carouselPrev1');
+            const nextBtn = document.getElementById('carouselNext1');
+            const dots = document.querySelectorAll('#carouselDots1 .dot');
+            const slides = track.querySelectorAll('.carousel-slide');
+            const total = slides.length;
+            let current = 0,
+                isTransitioning = false,
+                autoInterval = null,
+                isDragging = false,
+                startPosX = 0,
+                currentTranslateX = 0,
+                prevTranslateX = 0;
+
+            function getSlideWidth() { return slides[0].getBoundingClientRect().width; }
+
+            function goTo(index, animate = true) {
+                if (isTransitioning || index === current) return;
+                if (index < 0) index = total - 1;
+                if (index >= total) index = 0;
+                isTransitioning = true;
+                current = index;
+                const width = getSlideWidth();
+                const translateX = -current * width;
+                if (animate) {
+                    track.style.transition = 'transform 0.55s cubic-bezier(0.25, 0.46, 0.45, 0.94)';
+                } else {
+                    track.style.transition = 'none';
+                }
+                track.style.transform = `translateX(${translateX}px)`;
+                currentTranslateX = translateX;
+                prevTranslateX = translateX;
+                dots.forEach((dot, i) => { dot.classList.toggle('active', i === current); });
+                setTimeout(() => { isTransitioning = false; }, 600);
+            }
+
+            function next() { goTo(current + 1); }
+
+            function prev() { goTo(current - 1); }
+
+            prevBtn.addEventListener('click', (e) => { e.stopPropagation();
+                prev();
+                resetAutoPlay(); });
+            nextBtn.addEventListener('click', (e) => { e.stopPropagation();
+                next();
+                resetAutoPlay(); });
+            dots.forEach((dot, i) => {
+                dot.addEventListener('click', (e) => { e.stopPropagation();
+                    goTo(i);
+                    resetAutoPlay(); });
+            });
+            document.addEventListener('keydown', (e) => {
+                const carousel = document.getElementById('carousel1');
+                if (!carousel) return;
+                const rect = carousel.getBoundingClientRect();
+                if (rect.top < window.innerHeight && rect.bottom > 0) {
+                    if (e.key === 'ArrowLeft') { prev();
+                        resetAutoPlay(); }
+                    if (e.key === 'ArrowRight') { next();
+                        resetAutoPlay(); }
+                }
+            });
+
+            function startAutoPlay() {
+                if (autoInterval) clearInterval(autoInterval);
+                autoInterval = setInterval(() => {
+                    if (!isTransitioning && !isDragging) next();
+                }, 5000);
+            }
+
+            function resetAutoPlay() {
+                if (autoInterval) {
+                    clearInterval(autoInterval);
+                    autoInterval = null;
+                }
+                startAutoPlay();
+            }
+            const carouselContainer = document.getElementById('carousel1');
+            carouselContainer.addEventListener('mouseenter', () => {
+                if (autoInterval) {
+                    clearInterval(autoInterval);
+                    autoInterval = null;
+                }
+            });
+            carouselContainer.addEventListener('mouseleave', () => {
+                if (!autoInterval) startAutoPlay();
+            });
+
+            function getPositionX(e) { return e.type.includes('touch') ? e.touches[0].clientX : e.clientX; }
+
+            function dragStart(e) {
+                if (isTransitioning) return;
+                isDragging = true;
+                startPosX = getPositionX(e);
+                const width = getSlideWidth();
+                prevTranslateX = -current * width;
+                currentTranslateX = prevTranslateX;
+                track.style.transition = 'none';
+                track.style.cursor = 'grabbing';
+            }
+
+            function dragMove(e) {
+                if (!isDragging) return;
+                e.preventDefault();
+                const currentPosX = getPositionX(e);
+                const diff = currentPosX - startPosX;
+                const width = getSlideWidth();
+                let newTranslate = prevTranslateX + diff;
+                const maxLeft = -(total - 1) * width,
+                    minLeft = 0;
+                if (newTranslate > minLeft) {
+                    newTranslate = minLeft + (newTranslate - minLeft) * 0.15;
+                } else if (newTranslate < maxLeft) {
+                    newTranslate = maxLeft + (newTranslate - maxLeft) * 0.15;
+                }
+                track.style.transform = `translateX(${newTranslate}px)`;
+                currentTranslateX = newTranslate;
+            }
+
+            function dragEnd(e) {
+                if (!isDragging) return;
+                isDragging = false;
+                track.style.cursor = 'grab';
+                const width = getSlideWidth();
+                const movedBy = currentTranslateX - prevTranslateX;
+                const threshold = width * 0.15;
+                let targetIndex = current;
+                if (movedBy < -threshold) {
+                    targetIndex = Math.min(current + 1, total - 1);
+                } else if (movedBy > threshold) {
+                    targetIndex = Math.max(current - 1, 0);
+                }
+                if (targetIndex !== current) {
+                    current = targetIndex;
+                    goTo(current, true);
+                } else {
+                    goTo(current, true);
+                }
+                resetAutoPlay();
+            }
+            carouselContainer.addEventListener('mousedown', dragStart);
+            window.addEventListener('mousemove', dragMove);
+            window.addEventListener('mouseup', dragEnd);
+            carouselContainer.addEventListener('touchstart', dragStart, { passive: true });
+            window.addEventListener('touchmove', dragMove, { passive: false });
+            window.addEventListener('touchend', dragEnd, { passive: true });
+            let resizeTimer;
+            window.addEventListener('resize', () => {
+                clearTimeout(resizeTimer);
+                resizeTimer = setTimeout(() => { goTo(current, false); }, 100);
+            });
+            setTimeout(() => { goTo(0, false); }, 50);
+            startAutoPlay();
+            window.__carouselGoTo = goTo;
+            window.__carouselNext = next;
+            window.__carouselPrev = prev;
+        })();
+
+        // ============================================================
+        // 3. Lightbox
+        // ============================================================
+        (function initLightbox() {
+            const overlay = document.getElementById('lightbox');
+            const imgEl = document.getElementById('lightboxImg');
+            const closeBtn = document.getElementById('lightboxClose');
+            const counter = document.getElementById('lightboxCounter');
+            let currentIndex = 0;
+            const imageUrls = [
+                'https://i.postimg.cc/wxwyBmj8/xiao-pai-qiu-hai-bao1.jpg',
+                'https://i.postimg.cc/Y9kGvNFc/jiao-se-zhan-shi-liu-jia-ling-shu-mei3-202409070230.jpg',
+                'https://i.postimg.cc/ydPJcJhK/sai-bo-feng.jpg'
+            ];
+
+            function openLightbox(index) {
+                if (index < 0 || index >= imageUrls.length) return;
+                currentIndex = index;
+                imgEl.src = imageUrls[currentIndex];
+                counter.textContent = `${currentIndex + 1} / ${imageUrls.length}`;
+                overlay.classList.add('open');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeLightbox() {
+                overlay.classList.remove('open');
+                document.body.style.overflow = '';
+            }
+            document.querySelectorAll('#carouselTrack1 .carousel-slide img').forEach((img, idx) => {
+                img.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    openLightbox(idx);
+                });
+            });
+            closeBtn.addEventListener('click', closeLightbox);
+            overlay.addEventListener('click', (e) => {
+                if (e.target === overlay) closeLightbox();
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') closeLightbox();
+                if (e.key === 'ArrowLeft' && overlay.classList.contains('open')) {
+                    const prev = (currentIndex - 1 + imageUrls.length) % imageUrls.length;
+                    openLightbox(prev);
+                }
+                if (e.key === 'ArrowRight' && overlay.classList.contains('open')) {
+                    const next = (currentIndex + 1) % imageUrls.length;
+                    openLightbox(next);
+                }
+            });
+            overlay.addEventListener('click', (e) => {
+                if (e.target === imgEl || e.target === closeBtn) return;
+                const rect = overlay.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                if (x < rect.width * 0.3) {
+                    const prev = (currentIndex - 1 + imageUrls.length) % imageUrls.length;
+                    openLightbox(prev);
+                } else if (x > rect.width * 0.7) {
+                    const next = (currentIndex + 1) % imageUrls.length;
+                    openLightbox(next);
+                }
+            });
+            window.__openLightbox = openLightbox;
+            window.__closeLightbox = closeLightbox;
+        })();
+
+        // ============================================================
+        // 4. AE影视特效 — 使用视频预览链接
+        // ============================================================
+        (function initAECarousel() {
+            // ---- Canvas特效 (火焰舞动、万花筒) ----
+            const EFFECTS = [
+                // 0: 火焰舞动
+                function fire(ctx, w, h, t) {
+                    ctx.clearRect(0, 0, w, h);
+                    const grad = ctx.createRadialGradient(w / 2, h * 0.9, 0, w / 2, h * 0.9, h * 0.7);
+                    grad.addColorStop(0, '#1a0a08');
+                    grad.addColorStop(1, '#080410');
+                    ctx.fillStyle = grad;
+                    ctx.fillRect(0, 0, w, h);
+                    const count = 200;
+                    for (let i = 0; i < count; i++) {
+                        const seed = i * 1.3;
+                        const x = w * 0.15 + (w * 0.7) * (0.5 + 0.5 * Math.sin(seed + t * 0.2));
+                        const life = (i / count + t * 0.04) % 1;
+                        const y = h * (1 - life * 0.85) - 10 * Math.sin(seed * 0.7 + t * 0.5) * life;
+                        const size = 3 + 8 * (1 - life) + 3 * Math.sin(seed * 0.5 + t * 0.3);
+                        const alpha = (1 - life) * 0.9;
+                        const hue = 20 + 30 * (1 - life) + 10 * Math.sin(t * 0.1 + i);
+                        const sat = 80 + 20 * (1 - life);
+                        const light = 50 + 40 * (1 - life);
+                        ctx.beginPath();
+                        ctx.arc(x, y, size * 0.5, 0, Math.PI * 2);
+                        ctx.fillStyle = `hsla(${hue}, ${sat}%, ${light}%, ${alpha})`;
+                        ctx.shadowColor = `hsla(${hue + 10}, 100%, 60%, ${alpha * 0.4})`;
+                        ctx.shadowBlur = 20;
+                        ctx.fill();
+                        if (life > 0.3) {
+                            ctx.beginPath();
+                            ctx.arc(x, y, size * 1.2, 0, Math.PI * 2);
+                            ctx.fillStyle = `hsla(${hue + 15}, 90%, 50%, ${alpha * 0.15})`;
+                            ctx.shadowBlur = 30;
+                            ctx.fill();
+                        }
+                        ctx.shadowBlur = 0;
+                    }
+                    const glow2 = ctx.createRadialGradient(w / 2, h * 0.95, 0, w / 2, h * 0.95, h * 0.3);
+                    glow2.addColorStop(0, 'rgba(255,120,40,0.15)');
+                    glow2.addColorStop(1, 'transparent');
+                    ctx.fillStyle = glow2;
+                    ctx.fillRect(0, h * 0.7, w, h * 0.3);
+                },
+                // 1-4: 视频占位 (实际由 iframe 渲染)
+                function videoPlaceholder1(ctx, w, h, t) {
+                    ctx.clearRect(0, 0, w, h);
+                    ctx.fillStyle = '#0a0a18';
+                    ctx.fillRect(0, 0, w, h);
+                },
+                function videoPlaceholder2(ctx, w, h, t) {
+                    ctx.clearRect(0, 0, w, h);
+                    ctx.fillStyle = '#0a0a18';
+                    ctx.fillRect(0, 0, w, h);
+                },
+                function videoPlaceholder3(ctx, w, h, t) {
+                    ctx.clearRect(0, 0, w, h);
+                    ctx.fillStyle = '#0a0a18';
+                    ctx.fillRect(0, 0, w, h);
+                },
+                function videoPlaceholderRing(ctx, w, h, t) {
+                    ctx.clearRect(0, 0, w, h);
+                    ctx.fillStyle = '#0a0a18';
+                    ctx.fillRect(0, 0, w, h);
+                },
+                // 5: 万花筒
+                function kaleidoscope(ctx, w, h, t) {
+                    ctx.clearRect(0, 0, w, h);
+                    const grad = ctx.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w * 0.7);
+                    grad.addColorStop(0, '#0a0a20');
+                    grad.addColorStop(1, '#04040e');
+                    ctx.fillStyle = grad;
+                    ctx.fillRect(0, 0, w, h);
+                    const cx = w / 2,
+                        cy = h / 2;
+                    const segments = 12;
+                    const maxR = Math.min(w, h) * 0.42;
+                    for (let i = 0; i < segments; i++) {
+                        const angle = (i / segments) * Math.PI * 2 + t * 0.06;
+                        const nextAngle = ((i + 1) / segments) * Math.PI * 2 + t * 0.06;
+                        for (let r = 10; r < maxR; r += 4) {
+                            const p = r / maxR;
+                            const twist = Math.sin(p * 8 + t * 0.5 + i * 0.3) * 0.15;
+                            const a1 = angle + twist,
+                                a2 = nextAngle + twist;
+                            const x1 = cx + r * Math.cos(a1),
+                                y1 = cy + r * Math.sin(a1);
+                            const x2 = cx + r * Math.cos(a2),
+                                y2 = cy + r * Math.sin(a2);
+                            const hue = (i * 30 + r * 0.5 + t * 8) % 360;
+                            const alpha = 0.2 + 0.5 * (0.5 + 0.5 * Math.sin(p * 12 + t * 0.3 + i));
+                            const width = 0.8 + 2.5 * (0.5 + 0.5 * Math.sin(p * 6 + t * 0.4 + i * 0.5));
+                            ctx.beginPath();
+                            ctx.moveTo(x1, y1);
+                            ctx.lineTo(x2, y2);
+                            ctx.strokeStyle = `hsla(${hue}, 85%, 65%, ${alpha})`;
+                            ctx.lineWidth = width;
+                            ctx.shadowColor = `hsla(${hue + 20}, 90%, 70%, ${alpha * 0.3})`;
+                            ctx.shadowBlur = 10;
+                            ctx.stroke();
+                            ctx.shadowBlur = 0;
+                        }
+                    }
+                    for (let i = 0; i < 60; i++) {
+                        const a = i * 0.2 + t * 0.1;
+                        const r = 8 + 28 * (0.5 + 0.5 * Math.sin(i * 1.1 + t * 0.3));
+                        const x = cx + r * Math.cos(a),
+                            y = cy + r * 0.6 * Math.sin(a * 0.7 + t * 0.05);
+                        const s = 1.5 + 3 * (0.5 + 0.5 * Math.sin(i * 0.7 + t * 0.2));
+                        const hue2 = (i * 1.2 + t * 12) % 360;
+                        ctx.beginPath();
+                        ctx.arc(x, y, s, 0, Math.PI * 2);
+                        ctx.fillStyle = `hsla(${hue2}, 90%, 75%, 0.5)`;
+                        ctx.shadowColor = `hsla(${hue2}, 100%, 80%, 0.3)`;
+                        ctx.shadowBlur = 14;
+                        ctx.fill();
+                        ctx.shadowBlur = 0;
+                    }
+                }
+            ];
+
+            const EFFECT_NAMES = ['🔥 火焰舞动', '🎬 特效视频 01', '🎬 特效视频 02', '🎬 特效视频 03', '💍 戒指旋转', '🌸 万花筒'];
+
+            // 视频预览链接 — 请替换为您自己的 After Effects 作品预览链接
+            const VIDEO_URLS = [
+                null,
+                'https://go.plvideo.cn/front/video/preview?vid=q8d2a1f27838400b2a5d9bf1c9f6dd0e_q',
+                'https://go.plvideo.cn/front/video/preview?vid=q8d2a1f278ba43e72c50687036b8cb78_q',
+                'https://go.plvideo.cn/front/video/preview?vid=q8d2a1f278332512c5dacfad010600d0_q',
+                'https://go.plvideo.cn/front/video/preview?vid=q8d2a1f27811c0dcd5fd21d5dc183d77_q',
+                null
+            ];
+
+            const TOTAL = 6,
+                CARD_WIDTH = 400,
+                CARD_HEIGHT = 300,
+                GAP = 50,
+                CENTER_SCALE = 1.25,
+                SIDE_SCALE = 0.75,
+                FAR_SCALE = 0.45,
+                BLUR_MAX = 4;
+
+            let currentIndex = 0,
+                dragOffset = 0,
+                isDragging = false,
+                isAnimating = false,
+                startX = 0,
+                startOffset = 0,
+                rafId = null;
+            const container = document.getElementById('aeCarousel');
+            const btnPrev = document.getElementById('aeBtnPrev');
+            const btnNext = document.getElementById('aeBtnNext');
+            const indicators = document.getElementById('aeIndicators');
+            let cards = [],
+                cardCanvas = [],
+                animationFrames = [];
+
+            function generateColors(baseHue) {
+                const h1 = baseHue,
+                    h2 = (baseHue + 40) % 360,
+                    h3 = (baseHue + 80) % 360;
+                return [`hsl(${h1}, 80%, 65%)`, `hsl(${h2}, 85%, 60%)`, `hsl(${h3}, 90%, 70%)`];
+            }
+
+            function buildGradientVars(colors) {
+                const positions = ['80% 55%', '69% 34%', '8% 6%', '41% 38%', '86% 85%', '82% 18%', '51% 4%'];
+                const keys = ['--gradient-one', '--gradient-two', '--gradient-three', '--gradient-four', '--gradient-five',
+                    '--gradient-six', '--gradient-seven'
+                ];
+                const colorMap = [0, 1, 2, 0, 1, 2, 1];
+                const vars = {};
+                for (let i = 0; i < 7; i++) {
+                    const c = colors[colorMap[i] % colors.length];
+                    vars[keys[i]] = `radial-gradient(at ${positions[i]}, ${c} 0px, transparent 50%)`;
+                }
+                vars['--gradient-base'] = `linear-gradient(${colors[0]} 0 100%)`;
+                return vars;
+            }
+
+            function buildGlowVars(glowColor, intensity = 1.0) {
+                const parts = glowColor.split(' ').map(Number);
+                const h = parts[0],
+                    s = parts[1],
+                    l = parts[2];
+                const base = `${h}deg ${s}% ${l}%`;
+                const opacities = [100, 60, 50, 40, 30, 20, 10];
+                const keys = ['--glow-color', '--glow-color-60', '--glow-color-50', '--glow-color-40', '--glow-color-30',
+                    '--glow-color-20', '--glow-color-10'
+                ];
+                const vars = {};
+                for (let i = 0; i < opacities.length; i++) {
+                    const alpha = Math.min(opacities[i] * intensity, 100);
+                    vars[keys[i]] = `hsl(${base} / ${alpha}%)`;
+                }
+                return vars;
+            }
+
+            function buildAECards() {
+                container.innerHTML = '';
+                cards = [];
+                cardCanvas = [];
+                animationFrames = [];
+
+                for (let i = 0; i < TOTAL; i++) {
+                    const card = document.createElement('div');
+                    card.className = 'ae-card';
+                    card.dataset.index = i;
+
+                    const baseHue = (i * 60 + 20) % 360;
+                    const colors = generateColors(baseHue);
+                    const glowHue = (baseHue + 180) % 360;
+                    const glowColorStr = `${glowHue} 70 70`;
+
+                    const vars = {
+                        '--card-bg': '#120F17',
+                        '--edge-sensitivity': '30',
+                        '--border-radius': '18px',
+                        '--glow-padding': '40px',
+                        '--cone-spread': '25',
+                        '--fill-opacity': '0.5',
+                        '--color-sensitivity': '50',
+                        ...buildGradientVars(colors),
+                        ...buildGlowVars(glowColorStr, 1.0)
+                    };
+                    Object.keys(vars).forEach(key => { card.style.setProperty(key, vars[key]); });
+
+                    const videoUrl = VIDEO_URLS[i];
+                    const isVideo = videoUrl !== null;
+
+                    if (isVideo) {
+                        // 视频卡片 - 使用 iframe 嵌入预览链接
+                        const wrapper = document.createElement('div');
+                        wrapper.className = 'video-wrapper';
+                        const iframe = document.createElement('iframe');
+                        iframe.src = videoUrl;
+                        iframe.allowFullscreen = true;
+                        iframe.loading = 'lazy';
+                        iframe.setAttribute('frameborder', '0');
+                        iframe.setAttribute('allow', 'autoplay; fullscreen');
+                        wrapper.appendChild(iframe);
+                        card.appendChild(wrapper);
+                    } else {
+                        // Canvas 特效
+                        const canvas = document.createElement('canvas');
+                        canvas.width = CARD_WIDTH * 2;
+                        canvas.height = CARD_HEIGHT * 2;
+                        canvas.style.width = '100%';
+                        canvas.style.height = '100%';
+                        card.appendChild(canvas);
+                        cardCanvas.push({ index: i, canvas: canvas });
+
+                        const ctx = canvas.getContext('2d');
+                        let startTime = performance.now();
+                        let frameId = null;
+
+                        function animate() {
+                            const elapsed = (performance.now() - startTime) / 1000;
+                            ctx.clearRect(0, 0, canvas.width, canvas.height);
+                            EFFECTS[i](ctx, canvas.width, canvas.height, elapsed);
+                            frameId = requestAnimationFrame(animate);
+                        }
+                        animate();
+                        animationFrames.push(frameId);
+                    }
+
+                    const label = document.createElement('div');
+                    label.className = 'card-label';
+                    const span = document.createElement('span');
+                    span.textContent = EFFECT_NAMES[i];
+                    label.appendChild(span);
+                    card.appendChild(label);
+
+                    const edgeLight = document.createElement('span');
+                    edgeLight.className = 'edge-light';
+                    card.appendChild(edgeLight);
+
+                    container.appendChild(card);
+                    cards.push(card);
+
+                    const onPointerMove = (e) => {
+                        if (isDragging) return;
+                        const rect = card.getBoundingClientRect();
+                        const x = e.clientX - rect.left,
+                            y = e.clientY - rect.top;
+                        const w = rect.width,
+                            h = rect.height;
+                        const cx = w / 2,
+                            cy = h / 2;
+                        const dx = x - cx,
+                            dy = y - cy;
+                        let kx = Infinity,
+                            ky = Infinity;
+                        if (dx !== 0) kx = cx / Math.abs(dx);
+                        if (dy !== 0) ky = cy / Math.abs(dy);
+                        let edge = Math.min(Math.max(1 / Math.min(kx, ky), 0), 1);
+                        edge = Math.min(1, edge);
+                        const edgePercent = edge * 100;
+                        let angle = 0;
+                        if (dx === 0 && dy === 0) angle = 0;
+                        else {
+                            let rad = Math.atan2(dy, dx);
+                            let deg = rad * (180 / Math.PI) + 90;
+                            if (deg < 0) deg += 360;
+                            angle = deg;
+                        }
+                        card.style.setProperty('--edge-proximity', `${edgePercent}`);
+                        card.style.setProperty('--cursor-angle', `${angle}deg`);
+                    };
+                    card.addEventListener('pointermove', onPointerMove);
+                    card._cleanup = () => { card.removeEventListener('pointermove', onPointerMove); };
+                }
+
+                indicators.innerHTML = '';
+                for (let i = 0; i < TOTAL; i++) {
+                    const dot = document.createElement('button');
+                    dot.className = 'ae-dot' + (i === 0 ? ' active' : '');
+                    dot.dataset.index = i;
+                    dot.addEventListener('click', () => goToAE(i));
+                    indicators.appendChild(dot);
+                }
+                updateAECards(false);
+            }
+
+            function getAECardTransform(index, current, offset) {
+                let diff = index - current - offset;
+                if (diff > TOTAL / 2) diff -= TOTAL;
+                else if (diff < -TOTAL / 2) diff += TOTAL;
+                const absDiff = Math.abs(diff);
+                let scale;
+                if (absDiff < 0.5) { scale = CENTER_SCALE; } else if (absDiff < 1.5) { const t = (absDiff - 0.5) / 1.0;
+                    scale = CENTER_SCALE - t * (CENTER_SCALE - SIDE_SCALE); } else if (absDiff < 2.5) { const t = (absDiff -
+                        1.5) / 1.0;
+                    scale = SIDE_SCALE - t * (SIDE_SCALE - FAR_SCALE); } else { scale = FAR_SCALE * 0.6; }
+                scale = Math.max(0.3, scale);
+                const translateX = diff * (CARD_WIDTH + GAP);
+                let blur = 0;
+                if (absDiff > 0.5) { blur = Math.min(BLUR_MAX, (absDiff - 0.5) * 2.5); }
+                let opacity = 1;
+                if (absDiff > 2.0) { opacity = 1 - (absDiff - 2.0) * 0.4;
+                    opacity = Math.max(0.2, opacity); }
+                let rotateY = 0;
+                if (absDiff > 0.3) { rotateY = diff * 8;
+                    rotateY = Math.min(30, Math.max(-30, rotateY)); }
+                let shadow = '0 8px 30px rgba(0,0,0,0.5)';
+                if (absDiff < 0.5) { shadow = '0 20px 60px rgba(0,0,0,0.8), 0 0 40px rgba(100,100,255,0.15)'; } else if (absDiff <
+                    1.5) { shadow = '0 12px 40px rgba(0,0,0,0.7)'; } else { shadow = '0 4px 20px rgba(0,0,0,0.5)'; }
+                return { translateX, scale, blur, opacity, shadow, rotateY };
+            }
+
+            function updateAECards(animate = true) {
+                if (!animate) { cards.forEach(c => c.style.transition = 'none'); } else { cards.forEach(c => c.style
+                        .transition = ''); }
+                cards.forEach((card, i) => {
+                    const transform = getAECardTransform(i, currentIndex, dragOffset);
+                    const { translateX, scale, blur, opacity, shadow, rotateY } = transform;
+                    card.style.transform =
+                        `translateX(${translateX}px) translateY(-50%) scale(${scale}) rotateY(${rotateY}deg)`;
+                    card.style.filter = `blur(${blur}px)`;
+                    card.style.opacity = opacity;
+                    card.style.boxShadow = shadow;
+                    card.style.zIndex = Math.round(100 - Math.abs(translateX) / 5);
+                    card.style.pointerEvents = (Math.abs(translateX) < (CARD_WIDTH + GAP) * 0.6) ? 'auto' : 'none';
+                });
+                if (!animate) { void container.offsetHeight;
+                    cards.forEach(c => c.style.transition = ''); }
+                document.querySelectorAll('.ae-dot').forEach((dot, i) => { dot.classList.toggle('active', i ===
+                        currentIndex); });
+            }
+
+            function goToAE(index, animate = true) {
+                if (isAnimating) return;
+                isAnimating = true;
+                currentIndex = ((index % TOTAL) + TOTAL) % TOTAL;
+                dragOffset = 0;
+                updateAECards(animate);
+                setTimeout(() => { isAnimating = false; }, 600);
+            }
+
+            function nextAE() { goToAE((currentIndex + 1) % TOTAL); }
+
+            function prevAE() { goToAE((currentIndex - 1 + TOTAL) % TOTAL); }
+
+            function initAEDrag() {
+                let isDown = false,
+                    startX = 0,
+                    startOffset = 0;
+                const onStart = (e) => {
+                    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+                    startX = clientX;
+                    startOffset = dragOffset;
+                    isDown = true;
+                    isDragging = true;
+                    container.style.cursor = 'grabbing';
+                    cards.forEach(c => c.style.transition = 'none');
+                    stopAEAutoPlay();
+                    e.preventDefault();
+                };
+                const onMove = (e) => {
+                    if (!isDown) return;
+                    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+                    const deltaX = (clientX - startX) / (CARD_WIDTH * 0.45);
+                    let newOffset = startOffset + deltaX;
+                    newOffset = Math.max(-1.2, Math.min(1.2, newOffset));
+                    dragOffset = newOffset;
+                    if (rafId) cancelAnimationFrame(rafId);
+                    rafId = requestAnimationFrame(() => { updateAECards(false);
+                        rafId = null; });
+                    e.preventDefault();
+                };
+                const onEnd = (e) => {
+                    if (!isDown) return;
+                    isDown = false;
+                    isDragging = false;
+                    container.style.cursor = 'grab';
+                    cards.forEach(c => c.style.transition = '');
+                    const threshold = 0.25;
+                    let target = currentIndex;
+                    if (dragOffset > threshold) { target = (currentIndex - 1 + TOTAL) % TOTAL; } else if (dragOffset < -
+                        threshold) { target = (currentIndex + 1) % TOTAL; }
+                    dragOffset = 0;
+                    goToAE(target, true);
+                    startAEAutoPlay();
+                };
+                container.addEventListener('mousedown', onStart);
+                container.addEventListener('touchstart', onStart, { passive: false });
+                document.addEventListener('mousemove', onMove);
+                document.addEventListener('touchmove', onMove, { passive: false });
+                document.addEventListener('mouseup', onEnd);
+                document.addEventListener('touchend', onEnd);
+                return () => {
+                    container.removeEventListener('mousedown', onStart);
+                    container.removeEventListener('touchstart', onStart);
+                    document.removeEventListener('mousemove', onMove);
+                    document.removeEventListener('touchmove', onMove);
+                    document.removeEventListener('mouseup', onEnd);
+                    document.removeEventListener('touchend', onEnd);
+                };
+            }
+
+            let wheelTimeout = null;
+
+            function initAEWheel() {
+                container.addEventListener('wheel', (e) => {
+                    e.preventDefault();
+                    let delta = e.deltaX;
+                    if (Math.abs(delta) < 5) delta = e.deltaY;
+                    if (Math.abs(delta) < 20) return;
+                    if (wheelTimeout) return;
+                    wheelTimeout = setTimeout(() => { wheelTimeout = null; }, 400);
+                    stopAEAutoPlay();
+                    if (delta > 0) nextAE();
+                    else prevAE();
+                    setTimeout(() => { if (!isDragging) startAEAutoPlay(); }, 500);
+                }, { passive: false });
+            }
+
+            function initAEKeyboard() {
+                document.addEventListener('keydown', (e) => {
+                    const aeSection = document.getElementById('ae-showcase');
+                    if (!aeSection) return;
+                    const rect = aeSection.getBoundingClientRect();
+                    if (rect.top < window.innerHeight && rect.bottom > 0) {
+                        if (e.key === 'ArrowRight') { nextAE();
+                            e.preventDefault(); }
+                        if (e.key === 'ArrowLeft') { prevAE();
+                            e.preventDefault(); }
+                    }
+                });
+            }
+
+            let autoTimer = null;
+
+            function startAEAutoPlay() {
+                stopAEAutoPlay();
+                autoTimer = setInterval(() => { if (!isDragging && !isAnimating) { nextAE(); } }, 5000);
+            }
+
+            function stopAEAutoPlay() { if (autoTimer) { clearInterval(autoTimer);
+                    autoTimer = null; } }
+
+            let resizeTimer;
+
+            function onAEResize() {
+                clearTimeout(resizeTimer);
+                resizeTimer = setTimeout(() => { updateAECards(false);
+                    setTimeout(() => updateAECards(true), 50); }, 200);
+            }
+
+            function initAE() {
+                buildAECards();
+                cards.forEach(c => c.style.transition = 'none');
+                updateAECards(false);
+                setTimeout(() => { cards.forEach(c => c.style.transition = '');
+                    updateAECards(true); }, 50);
+                btnPrev.addEventListener('click', prevAE);
+                btnNext.addEventListener('click', nextAE);
+                initAEDrag();
+                initAEWheel();
+                initAEKeyboard();
+                container.addEventListener('mouseenter', stopAEAutoPlay);
+                container.addEventListener('mouseleave', startAEAutoPlay);
+                startAEAutoPlay();
+                window.addEventListener('resize', onAEResize);
+            }
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', initAE);
+            } else {
+                initAE();
+            }
+        })();
+
+        // ============================================================
+        // 5. AOS 入场动画 — 基于 Intersection Observer
+        // ============================================================
+        (function initAOS() {
+            // 获取所有需要动画的元素
+            const elements = document.querySelectorAll('.aos-init, .aos-img');
+            if (!elements.length) return;
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('aos-animate');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.12,
+                rootMargin: '0px 0px -40px 0px'
+            });
+
+            elements.forEach(el => observer.observe(el));
+
+            // 对已经可见的元素（首屏）立即触发
+            setTimeout(() => {
+                elements.forEach(el => {
+                    const rect = el.getBoundingClientRect();
+                    if (rect.top < window.innerHeight * 0.85) {
+                        el.classList.add('aos-animate');
+                        observer.unobserve(el);
+                    }
+                });
+            }, 150);
+        })();
+    </script>
+</body>
+</html>
